@@ -4,7 +4,7 @@
  * Slug: apex-media/work
  * Categories: apex-media, portfolio
  * Keywords: work, portfolio, projects, case studies
- * Description: Six recent projects as photo tiles with the client, the type of work and a result, and a button to the full portfolio. Phones show the first four.
+ * Description: Label and heading with a button to the full portfolio beside them, then six recent projects as a mosaic of rounded photo tiles (wide and narrow, in two rows) with the client and type of work over each. Bold text in a tile shows as a red result label. Phones show the first four, one under another.
  *
  * @package apex-media
  */
@@ -20,7 +20,13 @@ ob_start();
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Recent projects</h2>
-<!-- /wp:heading --></div>
+<!-- /wp:heading -->
+
+<!-- wp:buttons {"className":"apex-work__more"} -->
+<div class="wp-block-buttons apex-work__more"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="{{home}}/portfolio/">View the full portfolio</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
 <!-- wp:build-n-bloom-blocks/item-grid {"gap":3,"align":"wide","className":"apex-work__grid"} -->
@@ -47,13 +53,7 @@ ob_start();
 <!-- wp:build-n-bloom-blocks/grid-card {"imageUrl":"https://apex-media.uk/wp-content/uploads/2026/08/ChallengerII-2-1024x683.jpg","title":"British Army","text":"Challenger 2 documentary\u003cbr\u003e\u003cstrong\u003e150,000+ views\u003c/strong\u003e","linkUrl":"{{home}}/british-army/"} -->
 <div class="wp-block-build-n-bloom-blocks-grid-card"><a class="bnb-card__inner" href="{{home}}/british-army/"><div class="bnb-card__media"><img src="https://apex-media.uk/wp-content/uploads/2026/08/ChallengerII-2-1024x683.jpg" alt=""/></div><div class="bnb-card__body"><h3 class="bnb-card__title">British Army</h3><p class="bnb-card__text">Challenger 2 documentary<br><strong>150,000+ views</strong></p></div></a></div>
 <!-- /wp:build-n-bloom-blocks/grid-card --></div>
-<!-- /wp:build-n-bloom-blocks/item-grid -->
-
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="{{home}}/portfolio/">View the full portfolio</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- /wp:build-n-bloom-blocks/item-grid --></div>
 <!-- /wp:group -->
 <?php
 echo str_replace( '{{home}}', esc_url( untrailingslashit( home_url() ) ), ob_get_clean() );

@@ -18,6 +18,7 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `assets/js/video-modal.js` | Plays YouTube and Vimeo videos from buttons in a pop-up, e.g. "Watch the showreel" in the hero |
 | `assets/js/count-up.js` | Counts the stats bar numbers up from 0 when they scroll into view. Only loaded on pages with a stats bar |
 | `assets/js/fullservice.js` | The photo frame that stays in view beside the Full-service production list. Only loaded on pages with that section |
+| `assets/js/work.js` | Wipes the Our work project tiles up into place as they scroll into view, and moves their photos with a parallax. Only loaded on pages with that section |
 | `assets/js/strategy.js` | Lights up the strategy statement's words one after another as it scrolls up the screen. Only loaded on pages with that section |
 | `patterns/hero.php` | **Apex hero**: showreel video with a label, headline, intro and two buttons over it, low on the left. In the inserter under Patterns → Apex Media |
 | `patterns/proof.php` | **Apex trusted by**: slim strip under the hero, with "Trusted by" on the left and a slider of client logos across the rest of the row |
@@ -25,7 +26,7 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `patterns/services.php` | **Apex what we do**: heading and intro with four numbered service cards that link to the Services page |
 | `patterns/strategy.php` | **Apex strategy statement**: dark band with "Strategy first. Camera second.", one big statement whose words light up as you scroll, and a short description |
 | `patterns/fullservice.php` | **Apex full-service production**: heading and intro, then four services with titles and descriptions beside a photo frame that changes as you scroll |
-| `patterns/work.php` | **Apex our work**: six recent projects as photo tiles with the client, type of work and a result, and a button to the portfolio |
+| `patterns/work.php` | **Apex our work**: heading with a portfolio button beside it, then six recent projects as a mosaic of rounded photo tiles with the client, type of work and a result |
 | `patterns/testimonials.php` | **Apex testimonials**: three client reviews as cards with a photo of the person, their role and a link to the project; they swipe on phones |
 | `patterns/contact.php` | **Apex contact**: closing section with phone, email and studio beside the enquiry form (the Contact Form 7 form titled "Apex enquiry") |
 | `functions.php` | Registers the Apex Media pattern category, uses the red A as the favicon until a Site Icon is chosen, and stops Contact Form 7 adding paragraphs inside the enquiry form |
@@ -110,7 +111,9 @@ As the statement scrolls up the screen its words light up one after another, fro
 
 ## Apex our work pattern
 
-"Recent projects": six photo tiles in an Item Grid (3 across on desktop, 2 on tablets, 1 on phones), then a "View the full portfolio" button. Each tile is a Grid Card: the photo, the client as the title, and a line on the type of work, with the title and text over the bottom of the photo. **Bold text in a tile's text is shown as the red result label** (e.g. "135,000+ YouTube views"): put it on a new line (Shift+Enter) and make it bold. Phones show only the first four tiles. Placed straight after the What we do pattern, the space between them is removed so they read as one section.
+"Recent projects" with "View the full portfolio" to its right (under it on phones), then six photo tiles in an Item Grid laid out as a mosaic: rows of three tiles of different widths (5, 4 and 3 twelfths, then 3, 5 and 4), the second row a little shorter, with rounded corners. Below 861px the tiles are full width, one under another, and phones show only the first four. Each tile is a Grid Card: the photo, the client as the title, and a line on the type of work, over the bottom of the photo, which is darkened there; the text lifts a little on hover. **Bold text in a tile's text is shown as the red result label** (e.g. "135,000+ YouTube views"): put it on a new line (Shift+Enter) and make it bold. On wider tiles the label sits to the right of the text, on narrower ones under it. The mosaic follows the tiles' order, so moving a tile changes its size.
+
+As the tiles scroll into view, each one wipes up into place, uncovered from the bottom while rising a little, the tiles in a row one just after another. Tiles already on screen when the page loads, or skipped past, just show. The photos also have a parallax: each is 18% taller than its tile and moves up a little more slowly than the page as it scrolls, so it seems to sit behind the tile. Both are `assets/js/work.js`. Without JavaScript, or for visitors with reduced motion turned on, the tiles just show with still photos, as in the editor. Placed straight after What we do or Full-service production, the space between them is removed so they read as one section.
 
 The photos are the 1024px versions from the current site's media library, like the logos in the trusted by pattern. Each tile links to its case study on this site.
 
