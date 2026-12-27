@@ -172,11 +172,11 @@ Text Domain: apex-media
 }
 
 /*
- * Red labels above headings: the hero, What we do, Our work and Testimonials. Small, widely spaced
+ * Red labels above headings: the hero, What we do, Full-service production, Our work and Testimonials. Small, widely spaced
  * red capitals with a short red line before them. The patterns set the label's letter spacing inline
  * and use WordPress's small font size class, so !important is needed for the size and spacing.
  */
-:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow) {
+:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-fullservice__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow) {
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -184,7 +184,7 @@ Text Domain: apex-media
 	letter-spacing: 0.2em !important;
 }
 
-:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow)::before {
+:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-fullservice__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow)::before {
 	content: "";
 	flex-shrink: 0;
 	width: 1.875rem;
@@ -556,11 +556,193 @@ Text Domain: apex-media
 }
 
 /*
- * Apex our work (patterns/work.php)
+ * Apex full-service production (patterns/fullservice.php): red label, heading and intro stacked as in
+ * What we do, then the services as a list with a thin line above each.
+ *
+ * From 861px, assets/js/fullservice.js adds a photo frame beside the list (.is-enhanced) that stays
+ * in view while the list scrolls. The service in the middle of the screen is at full strength and
+ * its photo shows in the frame; the others are dimmed. Without JavaScript, and on phones, each
+ * service shows its own photo above its title.
  */
 
 /* Straight after What we do, the two read as one section */
-.apex-services + .apex-work {
+.apex-services + .apex-fullservice {
+	padding-top: 0 !important;
+}
+
+/* Label, heading and intro one under another, spaced as in What we do */
+.apex-fullservice .apex-fullservice__eyebrow {
+	margin: 0;
+}
+
+/* Styled like "Video with a job to do" (.apex-services__head h2) */
+.apex-fullservice__head h2 {
+	margin: 0.875rem 0 0; /* below the red label */
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+/* Service titles: styled like the section heading, smaller */
+.apex-fullservice h3 {
+	line-height: 1.05;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+/* Intro and service descriptions: light text, as under the hero heading */
+.apex-fullservice .apex-fullservice__lede,
+.apex-fullservice__item p {
+	margin: 0;
+	color: #e2e2e2;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+.apex-fullservice .apex-fullservice__lede {
+	max-width: 40rem;
+	margin-top: 0.875rem;
+}
+
+.apex-fullservice .apex-fullservice__item {
+	margin: 0;
+	padding-block: 2.25rem;
+	border-top: 1px solid #333;
+}
+
+.apex-fullservice__item h3 {
+	margin: 0 0 0.625rem;
+	font-size: clamp(1.625rem, 2.4vw, 2.25rem);
+}
+
+.apex-fullservice__item p {
+	max-width: 27.5rem;
+}
+
+/* Each service's own photo: shown without JavaScript and on phones */
+.apex-fullservice .apex-fullservice__image {
+	margin: 0 0 1.25rem;
+}
+
+.apex-fullservice .apex-fullservice__image img {
+	display: block;
+	width: 100%;
+	height: 14.375rem;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.apex-fullservice .apex-fullservice__more {
+	margin: 0;
+	padding-top: 1.75rem;
+	border-top: 1px solid #333;
+}
+
+/* Theme buttons hover to black, which would vanish here */
+.apex-fullservice .is-style-outline .wp-block-button__link {
+	border-color: rgba(240, 238, 236, 0.35);
+	color: inherit;
+}
+
+.apex-fullservice .is-style-outline .wp-block-button__link:hover {
+	background-color: #f0eeec;
+	color: #0a0a0a;
+}
+
+/* The frame beside the list, added by the script */
+.apex-fullservice__panel {
+	display: none;
+}
+
+@media (min-width: 861px) {
+	.apex-fullservice.is-enhanced .apex-fullservice__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: 0 clamp(2rem, 6vw, 6rem);
+	}
+
+	.apex-fullservice.is-enhanced .apex-fullservice__panel {
+		display: block;
+	}
+
+	/* Stays in view below the header (about 4.5rem) while the list scrolls past */
+	.apex-fullservice__frame {
+		position: sticky;
+		top: 7.75rem;
+		height: min(35rem, calc(100vh - 10rem));
+		overflow: hidden;
+		border-radius: 16px;
+		background-color: #161616;
+	}
+
+	.apex-fullservice__shot {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+		transition: opacity 0.9s ease;
+	}
+
+	.apex-fullservice__shot.is-active {
+		opacity: 1;
+	}
+
+	/* White viewfinder corners */
+	.apex-fullservice__frame::after {
+		content: "";
+		position: absolute;
+		inset: 1.25rem;
+		--apex-corner: linear-gradient(#fff, #fff);
+		background:
+			var(--apex-corner) left top / 26px 2px,
+			var(--apex-corner) left top / 2px 26px,
+			var(--apex-corner) right top / 26px 2px,
+			var(--apex-corner) right top / 2px 26px,
+			var(--apex-corner) left bottom / 26px 2px,
+			var(--apex-corner) left bottom / 2px 26px,
+			var(--apex-corner) right bottom / 26px 2px,
+			var(--apex-corner) right bottom / 2px 26px;
+		background-repeat: no-repeat;
+		pointer-events: none;
+	}
+
+	/* The photo is in the frame instead */
+	.apex-fullservice.is-enhanced .apex-fullservice__image {
+		display: none;
+	}
+
+	.apex-fullservice.is-enhanced .apex-fullservice__item {
+		opacity: 0.5;
+		transition: opacity 0.4s ease;
+	}
+
+	.apex-fullservice.is-enhanced .apex-fullservice__item.is-active {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 860px) {
+	.apex-fullservice .apex-fullservice__item {
+		padding-block: 1.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.apex-fullservice__shot,
+	.apex-fullservice.is-enhanced .apex-fullservice__item {
+		transition: none;
+	}
+}
+
+/*
+ * Apex our work (patterns/work.php)
+ */
+
+/* Straight after What we do or Full-service production, the two read as one section */
+:is(.apex-services, .apex-fullservice) + .apex-work {
 	padding-top: 0 !important;
 }
 
@@ -659,8 +841,8 @@ Text Domain: apex-media
  * Apex testimonials (patterns/testimonials.php)
  */
 
-/* Straight after What we do or Our work, they read as one section */
-:is(.apex-services, .apex-work) + .apex-testimonials {
+/* Straight after What we do, Full-service production or Our work, they read as one section */
+:is(.apex-services, .apex-fullservice, .apex-work) + .apex-testimonials {
 	padding-top: 0 !important;
 }
 

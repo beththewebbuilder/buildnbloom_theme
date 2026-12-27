@@ -49,26 +49,39 @@ function apex_enqueue_video_modal() {
 add_action( 'wp_enqueue_scripts', 'apex_enqueue_video_modal' );
 
 /**
- * The numbers in the Apex stats bar count up when they scroll into view (assets/js/count-up.js).
- * Only loaded on pages that have a stats bar.
+ * Scripts for single patterns, only loaded on pages that use the pattern:
+ * - Apex stats bar: the numbers count up when they scroll into view (assets/js/count-up.js)
+ * - Apex full-service production: the photo frame that stays in view beside the services (assets/js/fullservice.js)
  *
  * @param string $block_content The block's HTML.
  * @param array  $block         The block, including its attributes.
  * @return string
  */
-function apex_enqueue_count_up( $block_content, $block ) {
-	if ( ! is_admin() && isset( $block['attrs']['className'] ) && preg_match( '/(^|\s)apex-stats(\s|$)/', $block['attrs']['className'] ) ) {
-		wp_enqueue_script(
-			'apex-count-up',
-			get_theme_file_uri( 'assets/js/count-up.js' ),
-			array(),
-			wp_get_theme()->get( 'Version' ),
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
+function apex_enqueue_pattern_scripts( $block_content, $block ) {
+	if ( is_admin() || empty( $block['attrs']['className'] ) ) {
+		return $block_content;
+	}
+
+	$scripts = array(
+		'apex-stats'       => 'count-up',
+		'apex-fullservice' => 'fullservice',
+	);
+	$classes = preg_split( '/\s+/', $block['attrs']['className'] );
+
+	foreach ( $scripts as $class => $script ) {
+		if ( in_array( $class, $classes, true ) ) {
+			wp_enqueue_script(
+				'apex-' . $script,
+				get_theme_file_uri( 'assets/js/' . $script . '.js' ),
+				array(),
+				wp_get_theme()->get( 'Version' ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 	return $block_content;
 }
-add_filter( 'render_block_core/group', 'apex_enqueue_count_up', 10, 2 );
+add_filter( 'render_block_core/group', 'apex_enqueue_pattern_scripts', 10, 2 );

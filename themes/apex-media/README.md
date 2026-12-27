@@ -17,10 +17,12 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `assets/images/site-icon.png` | The red A favicon, made square (512px) from the old theme's `images/favicon.png` |
 | `assets/js/video-modal.js` | Plays YouTube and Vimeo videos from buttons in a pop-up, e.g. "Watch the showreel" in the hero |
 | `assets/js/count-up.js` | Counts the stats bar numbers up from 0 when they scroll into view. Only loaded on pages with a stats bar |
+| `assets/js/fullservice.js` | The photo frame that stays in view beside the Full-service production list. Only loaded on pages with that section |
 | `patterns/hero.php` | **Apex hero**: showreel video with a label, headline, intro and two buttons over it, low on the left. In the inserter under Patterns → Apex Media |
 | `patterns/proof.php` | **Apex trusted by**: slim strip under the hero, with "Trusted by" on the left and a slider of client logos across the rest of the row |
 | `patterns/stats.php` | **Apex stats bar**: three big numbers with a label under each (years, brands, engagement uplift), under the Trusted by strip |
 | `patterns/services.php` | **Apex what we do**: heading and intro with four numbered service cards that link to the Services page |
+| `patterns/fullservice.php` | **Apex full-service production**: heading and intro, then four services with titles and descriptions beside a photo frame that changes as you scroll |
 | `patterns/work.php` | **Apex our work**: six recent projects as photo tiles with the client, type of work and a result, and a button to the portfolio |
 | `patterns/testimonials.php` | **Apex testimonials**: three client reviews as cards with a photo of the person, their role and a link to the project; they swipe on phones |
 | `patterns/contact.php` | **Apex contact**: closing section with phone, email and studio beside the enquiry form (the Contact Form 7 form titled "Apex enquiry") |
@@ -89,6 +91,14 @@ The logos are linked from the current site's media library (`apex-media.uk/wp-co
 ## Apex what we do pattern
 
 "What we do" heading with an intro underneath, then four service cards in an Item Grid (4 across on desktop, 2 on tablets, 1 on phones). Each card is a Grid Card with a title, a line of text and a link; the whole card is clickable. The red numbers (01, 02…) and "Find out more →" are added by `style.css`, so they stay in order when cards are added, removed or moved. "Find out more" only shows on cards with a link. The cards and the intro's "tell us the goal" link point to `/services/` and `/contact/` on this site.
+
+## Apex full-service production pattern
+
+Goes under What we do (with no gap, so they read as one section): the red "What we do" label, "Full-Service Production" and the intro one under another, then four services, each with a photo, a title and a short description, and "See all services" at the end.
+
+On screens 861px and wider, the photos show in one large frame with white viewfinder corners, to the left of the list. The frame stays in view while the list scrolls past. The service crossing the middle of the screen is at full strength and its photo fades in; the others are dimmed. On phones, and without JavaScript, each service shows its own photo above its title instead. The editor shows it that way too.
+
+The frame is built from the services' own photos (`assets/js/fullservice.js`), so to change a photo, change the image in that service. Services can be added or removed: the frame follows. The photos are from the current Apex site.
 
 ## Apex our work pattern
 
