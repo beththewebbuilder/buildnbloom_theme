@@ -174,51 +174,104 @@ Text Domain: apex-media
 /*
  * Apex hero pattern (patterns/hero.php): the Build'n'Bloom Hero block with the text low on the left,
  * lined up with the header, and a fade behind it so a longer message stays readable over the video.
+ * Fills the screen below the header, with a big heavy italic heading, a red line before the label,
+ * lighter intro text and small, widely spaced buttons.
+ *
+ * Styled here rather than in the pattern so pages that already use the hero pick it up. A few rules
+ * need !important to beat the label's inline letter spacing and WordPress's font size classes.
  */
 .apex-hero {
 	--bnb-hero-content-width: 52rem;
-	--bnb-hero-padding: var(--wp--preset--spacing--60) max(var(--wp--style--root--padding-left, 1.5rem), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
+	/* Fills the screen below the header (about 4.5rem), never shorter than 620px. Replaces the block's height setting. */
+	--bnb-hero-height: max(38.75rem, calc(100svh - 4.5rem));
+	--bnb-hero-padding: var(--wp--preset--spacing--60) max(var(--wp--style--root--padding-left, 1.5rem), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2)) clamp(3rem, 10vh, 6rem);
 	background-color: #000; /* until a video or image is chosen */
 }
 
-/* Darkens the left and bottom, where the text sits, and leaves the rest of the video bright */
+/* Darkens the left most, where the text sits, eases off in the middle and darkens a little again
+   at the right edge. A fade from the bottom keeps the buttons readable on bright footage. */
 .apex-hero::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 	background:
-		linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%),
-		linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0, 0) 45%);
+		linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.6) 100%),
+		linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0) 40%);
 	pointer-events: none;
 }
 
 .apex-hero h1 {
-	font-size: clamp(2.5rem, 6vw, 4.5rem);
-	line-height: 1.05;
+	max-width: 6.5em; /* wraps "Video content / that gets / results" onto three lines */
+	font-size: clamp(3rem, 9vw, 7.5rem);
+	font-weight: 900;
+	font-style: italic;
+	line-height: 0.9;
+	letter-spacing: -0.01em;
 	text-transform: uppercase;
+	text-wrap: balance;
 }
 
 /* Coloured words in the heading are a <mark>. WordPress strips its transparent background for
-   users who can't post unfiltered HTML, which would leave the browser's yellow highlight. */
+   users who can't post unfiltered HTML, which would leave the browser's yellow highlight.
+   Upright, so the red word stands out from the italic heading. */
 .apex-hero mark {
 	background-color: transparent;
+	font-style: normal;
 }
 
 .apex-hero :is(h1, p, .wp-block-buttons) {
-	margin-block: 1.25rem 0;
+	margin-block: 1.75rem 0;
 }
 
+/* Small red label with a short red line before it */
 .apex-hero .apex-hero__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
 	margin-top: 0;
+	font-size: 0.75rem !important;
+	letter-spacing: 0.2em !important;
+}
+
+.apex-hero .apex-hero__eyebrow::before {
+	content: "";
+	flex-shrink: 0;
+	width: 1.875rem;
+	height: 1px;
+	background-color: currentColor;
 }
 
 .apex-hero .apex-hero__eyebrow + h1 {
-	margin-top: 0.5rem;
+	margin-top: 1.375rem;
 }
 
 .apex-hero p.has-large-font-size {
-	max-width: 58ch;
+	max-width: 30rem;
 	color: #e2e2e2;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem) !important;
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+.apex-hero .wp-block-buttons {
+	gap: 0.875rem;
+	margin-top: 2.5rem;
+}
+
+/* Extra classes so the padding beats WordPress's own outline button padding */
+.apex-hero .wp-block-buttons .wp-block-button .wp-block-button__link {
+	padding: 0.875rem 1.6rem;
+	font-size: 0.8125rem;
+	letter-spacing: 0.1em;
+}
+
+/* No black theme border around the red button; a faint one around the outline button */
+.apex-hero .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	border-color: transparent;
+}
+
+.apex-hero .is-style-outline .wp-block-button__link {
+	border-color: rgba(240, 238, 236, 0.35);
 }
 
 /* Theme buttons hover to black, which would vanish on the dark video */
@@ -257,16 +310,59 @@ Text Domain: apex-media
 }
 
 /*
- * Apex trusted by pattern (patterns/proof.php): the band under the hero,
- * with a slider of client logos on the left and one short review on the right.
+ * Apex trusted by pattern (patterns/proof.php): the slim strip under the hero. "Trusted by" on the
+ * left with a thin line after it, then the logo slider across the rest of the row.
+ * Below 600px the label sits above the logos.
  */
 .apex-proof {
-	border-bottom: 1px solid #2c2c2c;
+	border-top: 1px solid #1e1e1e;
+	border-bottom: 1px solid #1e1e1e;
 }
 
-/* Logos are white artwork, slightly dimmed until hovered */
+.apex-proof .apex-proof__bar {
+	gap: 0;
+}
+
+.apex-proof .apex-proof__label {
+	flex-shrink: 0;
+	margin: 0;
+	padding-right: 2.25rem;
+	margin-right: 2.25rem;
+	border-right: 1px solid #2a2a2a;
+	color: #b5b5b5;
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.2em;
+	line-height: 2.75rem; /* the height of the logos, so the line beside it matches them */
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* The slider takes the rest of the row (min-width lets it shrink instead of overflowing) */
+.apex-proof .apex-proof__logos {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+}
+
+@media (max-width: 599px) {
+	.apex-proof .apex-proof__bar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1rem;
+	}
+
+	.apex-proof .apex-proof__label {
+		padding-right: 0;
+		margin-right: 0;
+		border-right: 0;
+		line-height: 1.4;
+	}
+}
+
+/* Logos are white artwork, dimmed until hovered */
 .apex-proof__logos .bnb-carousel__image {
-	opacity: 0.75;
+	opacity: 0.6;
 	transition: opacity 0.2s ease;
 }
 
@@ -275,25 +371,72 @@ Text Domain: apex-media
 	opacity: 1;
 }
 
-.apex-proof__quote {
-	margin: 0;
-	padding: 0 0 0 1.125rem;
-	border-left: 3px solid #ff4545;
+/*
+ * Apex stats bar (patterns/stats.php): three numbers side by side with thin lines between them,
+ * under the Trusted by strip. Stacked, still with lines between, below 600px.
+ */
+.apex-stats {
+	border-bottom: 1px solid #1e1e1e;
 }
 
-.apex-proof__quote p {
-	margin: 0;
-	font-size: 1.1875rem;
-	font-weight: 500;
-	line-height: 1.4;
+.apex-stats .apex-stats__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.apex-proof__quote cite {
-	display: block;
-	margin-top: 0.5rem;
-	font-size: 0.875rem;
-	font-style: normal;
+.apex-stats .apex-stats__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.375rem;
+	margin: 0;
+	padding: 1.75rem 1.5rem;
+	text-align: center;
+}
+
+.apex-stats .apex-stats__item + .apex-stats__item {
+	border-left: 1px solid #1e1e1e;
+}
+
+.apex-stats .apex-stats__number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.8rem, 3vw, 2.6rem);
+	font-weight: 900;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+/* The + or % after the number */
+.apex-stats .apex-stats__number sup {
+	color: #ff4545;
+	font-size: 60%;
+	line-height: 0;
+	vertical-align: super;
+}
+
+.apex-stats .apex-stats__label {
+	margin: 0;
 	color: #b5b5b5;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+@media (max-width: 599px) {
+	.apex-stats .apex-stats__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.apex-stats .apex-stats__item {
+		padding-block: 1.25rem;
+	}
+
+	.apex-stats .apex-stats__item + .apex-stats__item {
+		border-left: 0;
+		border-top: 1px solid #1e1e1e;
+	}
 }
 
 /*

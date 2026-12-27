@@ -47,3 +47,28 @@ function apex_enqueue_video_modal() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'apex_enqueue_video_modal' );
+
+/**
+ * The numbers in the Apex stats bar count up when they scroll into view (assets/js/count-up.js).
+ * Only loaded on pages that have a stats bar.
+ *
+ * @param string $block_content The block's HTML.
+ * @param array  $block         The block, including its attributes.
+ * @return string
+ */
+function apex_enqueue_count_up( $block_content, $block ) {
+	if ( ! is_admin() && isset( $block['attrs']['className'] ) && preg_match( '/(^|\s)apex-stats(\s|$)/', $block['attrs']['className'] ) ) {
+		wp_enqueue_script(
+			'apex-count-up',
+			get_theme_file_uri( 'assets/js/count-up.js' ),
+			array(),
+			wp_get_theme()->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/group', 'apex_enqueue_count_up', 10, 2 );

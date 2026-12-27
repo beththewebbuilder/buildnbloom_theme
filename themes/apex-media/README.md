@@ -16,8 +16,10 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `assets/images/apex-logo.png` | The APEX logo, trimmed and resized from the old theme's `Apex_Logo.png`. White lettering, so it needs a dark header |
 | `assets/images/site-icon.png` | The red A favicon, made square (512px) from the old theme's `images/favicon.png` |
 | `assets/js/video-modal.js` | Plays YouTube and Vimeo videos from buttons in a pop-up, e.g. "Watch the showreel" in the hero |
+| `assets/js/count-up.js` | Counts the stats bar numbers up from 0 when they scroll into view. Only loaded on pages with a stats bar |
 | `patterns/hero.php` | **Apex hero**: showreel video with a label, headline, intro and two buttons over it, low on the left. In the inserter under Patterns → Apex Media |
-| `patterns/proof.php` | **Apex trusted by**: the band under the hero, with a slider of client logos and one short review beside it |
+| `patterns/proof.php` | **Apex trusted by**: slim strip under the hero, with "Trusted by" on the left and a slider of client logos across the rest of the row |
+| `patterns/stats.php` | **Apex stats bar**: three big numbers with a label under each (years, brands, engagement uplift), under the Trusted by strip |
 | `patterns/services.php` | **Apex what we do**: heading and intro with four numbered service cards that link to the Services page |
 | `patterns/work.php` | **Apex our work**: six recent projects as photo tiles with the client, type of work and a result, and a button to the portfolio |
 | `patterns/testimonials.php` | **Apex testimonials**: three client reviews as cards with a photo of the person, their role and a link to the project; they swipe on phones |
@@ -52,7 +54,7 @@ To add another, copy one of the files, change its `title` and colours, and keep 
 
 ## Fonts
 
-Headings, buttons, the menu and the site title use **Barlow Condensed** (500, 600 and 700), loaded from `assets/fonts/` so nothing is fetched from Google. Body text stays on the system font. Barlow Condensed is under the SIL Open Font License, so it is free to use on the web.
+Headings, buttons, the menu and the site title use **Barlow Condensed** (500, 600 and 700, plus 900 and 900 italic for the hero heading), loaded from `assets/fonts/` so nothing is fetched from Google. Body text stays on the system font. Barlow Condensed is under the SIL Open Font License, so it is free to use on the web.
 
 The old theme used Qualy, declared without a font file, so it only showed on computers that had it installed. To use another font, add its `.woff2` files to `assets/fonts/` and change the `heading` entry and its `fontFace` list in `theme.json`.
 
@@ -68,11 +70,19 @@ Uses the Build'n'Bloom **Hero Video or Image** block. Insert it, then choose the
 
 Everything over the video is ordinary blocks inside the hero, so lines, buttons or a list can be added, moved or removed. The red label and the red word in the heading use `#ff4545`, a brighter red than the brand `#b70000`, which is too dark to read on black. A fade on the left and bottom keeps the text readable over a bright video.
 
+The hero fills the screen below the header (never shorter than 620px), so the block's Height setting has no effect. The heading is heavy (900) italic capitals with the red word upright, the label has a short red line before it, and the buttons are small with wide letter spacing. All of this is in `style.css` rather than the pattern, so a hero already on a page picks it up.
+
 **Watch the showreel** links to the full showreel on YouTube (`youtube.com/watch?v=Lqkbyx07yXw`) and plays it in a pop-up over the page, as on the old site. Any button whose link is a YouTube or Vimeo video does the same, anywhere on the site, so to change the video just change the button's link. The pop-up closes with the × button, the Escape key or a click outside the video, which stops the video. Without JavaScript, or with Ctrl/Cmd-click, the link opens the video on YouTube. This is `assets/js/video-modal.js` and the "Video pop-up" section of `style.css`.
 
 ## Apex trusted by pattern
 
-The band that goes straight under the hero: a "Trusted by" slider of client logos on the left and one short review on the right, with a red line beside it. On phones the review sits under the logos. The logo slider is a Carousel block; the review is a core Quote block, so its words and name are edited in place.
+The slim strip that goes straight under the hero: "Trusted by" on the left with a thin line after it, then a slider of client logos across the rest of the row (six at a time, four on tablets, three on phones). On phones the label sits above the logos. The logo slider is a Carousel block, so logos are added, removed or relinked in its slides.
+
+## Apex stats bar pattern
+
+Goes under the Trusted by strip: three numbers side by side, each with a short label in small capitals, and thin lines between them. On phones they stack. The numbers are ordinary paragraphs, so they're edited in place; the red + or % is superscript (select it and choose Superscript from the text options). The figures (10+ years, 100+ brands, 200% average social engagement uplift) come from the homepage concept, so check them before going live.
+
+When the bar scrolls into view, each number counts up from 0 over about 1.6 seconds, slowing towards the end (`assets/js/count-up.js`). Only the digits change, so the red + or % stays put, and words or commas around a number (e.g. "Over 1,200") are kept. Without JavaScript, or for visitors who have reduced motion turned on, the numbers just show as written. The script only loads on pages that have a stats bar.
 
 The logos are linked from the current site's media library (`apex-media.uk/wp-content/uploads/…`), which stays in place when this theme replaces the old one. If the site moves, re-choose them in each slide's settings. They are white artwork, so keep the band dark. Links from the logos to the case studies are filled in with the site's address when the pattern is inserted.
 
