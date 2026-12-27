@@ -27,7 +27,7 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `patterns/strategy.php` | **Apex strategy statement**: dark band with "Strategy first. Camera second.", one big statement whose words light up as you scroll, and a short description |
 | `patterns/fullservice.php` | **Apex full-service production**: heading and intro, then four services with titles and descriptions beside a photo frame that changes as you scroll |
 | `patterns/work.php` | **Apex our work**: heading with a portfolio button beside it, then six recent projects as a mosaic of rounded photo tiles with the client, type of work and a result |
-| `patterns/testimonials.php` | **Apex testimonials**: three client reviews as cards with a photo of the person, their role and a link to the project; they swipe on phones |
+| `patterns/testimonials.php` | **Apex testimonials**: three client reviews side by side, each with a small photo of the person beside their name, role and a link to the project; they swipe on phones |
 | `patterns/contact.php` | **Apex contact**: closing section with phone, email and studio beside the enquiry form (the Contact Form 7 form titled "Apex enquiry") |
 | `functions.php` | Registers the Apex Media pattern category, uses the red A as the favicon until a Site Icon is chosen, and stops Contact Form 7 adding paragraphs inside the enquiry form |
 | `styles/*.json` | Colour palette presets: **Apex Dark** and **Apex Red Header** |
@@ -119,7 +119,7 @@ The photos are the 1024px versions from the current site's media library, like t
 
 ## Apex testimonials pattern
 
-"Don't take our word for it": three reviews in a Carousel of Review Items. All three show on desktop, two on tablets and one on phones, with dots to swipe between them. Each card has a photo across the top, then the review, the person and a "See the project →" link to the case study, which sits at the bottom of every card. The photo is cropped to a 4:3 shape around the focal point set in the review's Image settings (set to the face for these photos). In the person's name and role (the Review Item's author), the bold part is the name and the line after it (Shift+Enter) is the role. Placed straight after What we do or Our work, the space between them is removed so they read as one section.
+"Don't take our word for it": three reviews in a Carousel of Review Items. All three show on desktop, two on tablets and one on phones, with dots to swipe between them. The section is a slightly lighter band with a thin line above. Each review has a thin line above it, then the quote, then a small square photo beside the person's name (in the heading font), role and a "See the project →" link to the case study. The people line up along the bottom of the row however long the quotes are. The photo is cropped around the focal point set in the review's Image settings (set to the face for these photos); without a photo the name starts at the left. In the person's name and role (the Review Item's author), the bold part is the name and the line after it (Shift+Enter) is the role. A company, if one is filled in, shows small above the quote.
 
 The reviews are single sentences from the testimonials on the Van Haven, Autobead and The Lost Foundry case studies. The photos are the portraits from the current homepage (576px versions, linked from its media library).
 
