@@ -14,8 +14,8 @@ ob_start();
 ?>
 <!-- wp:group {"metadata":{"name":"Testimonials"},"align":"full","className":"apex-testimonials","style":{"color":{"background":"#0a0a0a"},"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"textColor":"on-header","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull apex-testimonials has-on-header-color has-text-color has-background" style="background-color:#0a0a0a;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"align":"wide","className":"apex-testimonials__head","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide apex-testimonials__head"><!-- wp:paragraph {"className":"apex-testimonials__eyebrow","style":{"color":{"text":"#ff4545"},"typography":{"fontWeight":"700","letterSpacing":"0.12em","textTransform":"uppercase"}},"fontSize":"small"} -->
-<p class="apex-testimonials__eyebrow has-text-color has-small-font-size" style="color:#ff4545;font-weight:700;letter-spacing:0.12em;text-transform:uppercase">Testimonials</p>
+<div class="wp-block-group alignwide apex-testimonials__head"><!-- wp:paragraph {"className":"apex-testimonials__eyebrow","style":{"color":{"text":"#ff4545"},"typography":{"fontWeight":"700","letterSpacing":"0.2em","textTransform":"uppercase"}},"fontSize":"small"} -->
+<p class="apex-testimonials__eyebrow has-text-color has-small-font-size" style="color:#ff4545;font-weight:700;letter-spacing:0.2em;text-transform:uppercase">Testimonials</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

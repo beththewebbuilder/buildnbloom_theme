@@ -10,8 +10,8 @@
  */
 ?>
 <!-- wp:build-n-bloom-blocks/hero-media {"metadata":{"name":"Hero"},"mediaType":"video","height":75,"contentPosition":"bottom","contentAlign":"left","className":"apex-hero"} -->
-<div class="wp-block-build-n-bloom-blocks-hero-media alignfull bnb-hero--content-bottom bnb-hero--align-left apex-hero" style="--bnb-hero-screen-height:75;--bnb-hero-overlay-color:#000000;--bnb-hero-overlay-opacity:0.3;--bnb-hero-focal-point:50% 50%;--bnb-hero-mobile-focal-point:50% 50%"><div class="bnb-hero__media"></div><div class="bnb-hero__overlay" aria-hidden="true"></div><div class="bnb-hero__content"><!-- wp:paragraph {"className":"apex-hero__eyebrow","style":{"color":{"text":"#ff4545"},"typography":{"fontWeight":"700","letterSpacing":"0.12em","textTransform":"uppercase"}},"fontSize":"small"} -->
-<p class="apex-hero__eyebrow has-text-color has-small-font-size" style="color:#ff4545;font-weight:700;letter-spacing:0.12em;text-transform:uppercase">Video production in Somerset</p>
+<div class="wp-block-build-n-bloom-blocks-hero-media alignfull bnb-hero--content-bottom bnb-hero--align-left apex-hero" style="--bnb-hero-screen-height:75;--bnb-hero-overlay-color:#000000;--bnb-hero-overlay-opacity:0.3;--bnb-hero-focal-point:50% 50%;--bnb-hero-mobile-focal-point:50% 50%"><div class="bnb-hero__media"></div><div class="bnb-hero__overlay" aria-hidden="true"></div><div class="bnb-hero__content"><!-- wp:paragraph {"className":"apex-hero__eyebrow","style":{"color":{"text":"#ff4545"},"typography":{"fontWeight":"700","letterSpacing":"0.2em","textTransform":"uppercase"}},"fontSize":"small"} -->
+<p class="apex-hero__eyebrow has-text-color has-small-font-size" style="color:#ff4545;font-weight:700;letter-spacing:0.2em;text-transform:uppercase">Video production in Somerset</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->

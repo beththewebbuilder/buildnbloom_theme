@@ -172,6 +172,27 @@ Text Domain: apex-media
 }
 
 /*
+ * Red labels above headings: the hero, What we do, Our work and Testimonials. Small, widely spaced
+ * red capitals with a short red line before them. The patterns set the label's letter spacing inline
+ * and use WordPress's small font size class, so !important is needed for the size and spacing.
+ */
+:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow) {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	font-size: 0.75rem !important;
+	letter-spacing: 0.2em !important;
+}
+
+:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow)::before {
+	content: "";
+	flex-shrink: 0;
+	width: 1.875rem;
+	height: 1px;
+	background-color: currentColor;
+}
+
+/*
  * Apex hero pattern (patterns/hero.php): the Build'n'Bloom Hero block with the text low on the left,
  * lined up with the header, and a fade behind it so a longer message stays readable over the video.
  * Fills the screen below the header, with a big heavy italic heading, a red line before the label,
@@ -223,22 +244,9 @@ Text Domain: apex-media
 	margin-block: 1.75rem 0;
 }
 
-/* Small red label with a short red line before it */
+/* The red label is styled with the others, in "Red labels" above */
 .apex-hero .apex-hero__eyebrow {
-	display: flex;
-	align-items: center;
-	gap: 0.875rem;
 	margin-top: 0;
-	font-size: 0.75rem !important;
-	letter-spacing: 0.2em !important;
-}
-
-.apex-hero .apex-hero__eyebrow::before {
-	content: "";
-	flex-shrink: 0;
-	width: 1.875rem;
-	height: 1px;
-	background-color: currentColor;
 }
 
 .apex-hero .apex-hero__eyebrow + h1 {
@@ -448,7 +456,7 @@ Text Domain: apex-media
 }
 
 .apex-services__head h2 {
-	margin: 0.5rem 0 0;
+	margin: 0.875rem 0 0; /* below the red label */
 	font-size: clamp(2rem, 4.6vw, 3.25rem);
 	line-height: 1.05;
 	text-transform: uppercase;
@@ -561,7 +569,7 @@ Text Domain: apex-media
 }
 
 .apex-work__head h2 {
-	margin: 0.5rem 0 0;
+	margin: 0.875rem 0 0; /* below the red label */
 	font-size: clamp(2rem, 4.6vw, 3.25rem);
 	line-height: 1.05;
 	text-transform: uppercase;
@@ -661,7 +669,7 @@ Text Domain: apex-media
 }
 
 .apex-testimonials__head h2 {
-	margin: 0.5rem 0 0;
+	margin: 0.875rem 0 0; /* below the red label */
 	font-size: clamp(2rem, 4.6vw, 3.25rem);
 	line-height: 1.05;
 	text-transform: uppercase;

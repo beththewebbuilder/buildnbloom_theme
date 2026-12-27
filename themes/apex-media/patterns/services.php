@@ -15,8 +15,8 @@ ob_start();
 <!-- wp:group {"metadata":{"name":"What we do"},"align":"full","className":"apex-services","style":{"color":{"background":"#0a0a0a"},"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"textColor":"on-header","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull apex-services has-on-header-color has-text-color has-background" style="background-color:#0a0a0a;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"align":"wide","className":"apex-services__head","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide apex-services__head"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"apex-services__eyebrow","style":{"color":{"text":"#ff4545"},"typography":{"fontWeight":"700","letterSpacing":"0.12em","textTransform":"uppercase"}},"fontSize":"small"} -->
-<p class="apex-services__eyebrow has-text-color has-small-font-size" style="color:#ff4545;font-weight:700;letter-spacing:0.12em;text-transform:uppercase">What we do</p>
+<div class="wp-block-group"><!-- wp:paragraph {"className":"apex-services__eyebrow","style":{"color":{"text":"#ff4545"},"typography":{"fontWeight":"700","letterSpacing":"0.2em","textTransform":"uppercase"}},"fontSize":"small"} -->
+<p class="apex-services__eyebrow has-text-color has-small-font-size" style="color:#ff4545;font-weight:700;letter-spacing:0.2em;text-transform:uppercase">What we do</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
