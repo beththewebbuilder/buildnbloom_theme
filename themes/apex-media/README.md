@@ -18,10 +18,12 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `assets/js/video-modal.js` | Plays YouTube and Vimeo videos from buttons in a pop-up, e.g. "Watch the showreel" in the hero |
 | `assets/js/count-up.js` | Counts the stats bar numbers up from 0 when they scroll into view. Only loaded on pages with a stats bar |
 | `assets/js/fullservice.js` | The photo frame that stays in view beside the Full-service production list. Only loaded on pages with that section |
+| `assets/js/strategy.js` | Lights up the strategy statement's words one after another as it scrolls up the screen. Only loaded on pages with that section |
 | `patterns/hero.php` | **Apex hero**: showreel video with a label, headline, intro and two buttons over it, low on the left. In the inserter under Patterns → Apex Media |
 | `patterns/proof.php` | **Apex trusted by**: slim strip under the hero, with "Trusted by" on the left and a slider of client logos across the rest of the row |
 | `patterns/stats.php` | **Apex stats bar**: three big numbers with a label under each (years, brands, engagement uplift), under the Trusted by strip |
 | `patterns/services.php` | **Apex what we do**: heading and intro with four numbered service cards that link to the Services page |
+| `patterns/strategy.php` | **Apex strategy statement**: dark band with "Strategy first. Camera second.", one big statement whose words light up as you scroll, and a short description |
 | `patterns/fullservice.php` | **Apex full-service production**: heading and intro, then four services with titles and descriptions beside a photo frame that changes as you scroll |
 | `patterns/work.php` | **Apex our work**: six recent projects as photo tiles with the client, type of work and a result, and a button to the portfolio |
 | `patterns/testimonials.php` | **Apex testimonials**: three client reviews as cards with a photo of the person, their role and a link to the project; they swipe on phones |
@@ -99,6 +101,12 @@ Goes under What we do (with no gap, so they read as one section): the red "What 
 On screens 861px and wider, the photos show in one large frame with white viewfinder corners, to the left of the list. The frame stays in view while the list scrolls past. The service crossing the middle of the screen is at full strength and its photo fades in; the others are dimmed. On phones, and without JavaScript, each service shows its own photo above its title instead. The editor shows it that way too.
 
 The frame is built from the services' own photos (`assets/js/fullservice.js`), so to change a photo, change the image in that service. Services can be added or removed: the frame follows. The photos are from the current Apex site.
+
+## Apex strategy statement pattern
+
+Goes after Full-service production: a dark band with thin lines above and below, a small heading ("Strategy first. Camera second.") and one big statement in the hero heading's heavy italic capitals, ending on a red "works.", then a short description in lighter text.
+
+As the statement scrolls up the screen its words light up one after another, from dim to full white, all lit by the time it's a little above the middle (`assets/js/strategy.js`). Without JavaScript, or for visitors with reduced motion turned on, it just shows at full strength, as it does in the editor. The heading and statement are ordinary blocks, edited in place; the red word is a highlight (select it and use Highlight in the text options).
 
 ## Apex our work pattern
 

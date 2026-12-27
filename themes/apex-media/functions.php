@@ -52,6 +52,7 @@ add_action( 'wp_enqueue_scripts', 'apex_enqueue_video_modal' );
  * Scripts for single patterns, only loaded on pages that use the pattern:
  * - Apex stats bar: the numbers count up when they scroll into view (assets/js/count-up.js)
  * - Apex full-service production: the photo frame that stays in view beside the services (assets/js/fullservice.js)
+ * - Apex strategy statement: the statement's words light up as it scrolls up the screen (assets/js/strategy.js)
  *
  * @param string $block_content The block's HTML.
  * @param array  $block         The block, including its attributes.
@@ -65,6 +66,7 @@ function apex_enqueue_pattern_scripts( $block_content, $block ) {
 	$scripts = array(
 		'apex-stats'       => 'count-up',
 		'apex-fullservice' => 'fullservice',
+		'apex-strategy'    => 'strategy',
 	);
 	$classes = preg_split( '/\s+/', $block['attrs']['className'] );
 

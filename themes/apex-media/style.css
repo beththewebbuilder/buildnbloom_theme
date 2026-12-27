@@ -601,7 +601,6 @@ Text Domain: apex-media
 }
 
 .apex-fullservice .apex-fullservice__lede {
-	max-width: 40rem;
 	margin-top: 0.875rem;
 }
 
@@ -614,10 +613,6 @@ Text Domain: apex-media
 .apex-fullservice__item h3 {
 	margin: 0 0 0.625rem;
 	font-size: clamp(1.625rem, 2.4vw, 2.25rem);
-}
-
-.apex-fullservice__item p {
-	max-width: 27.5rem;
 }
 
 /* Each service's own photo: shown without JavaScript and on phones */
@@ -735,6 +730,50 @@ Text Domain: apex-media
 	.apex-fullservice.is-enhanced .apex-fullservice__item {
 		transition: none;
 	}
+}
+
+/*
+ * Apex strategy statement (patterns/strategy.php): a dark band with thin lines above and below,
+ * a small heading and one big heavy italic statement, in the hero heading's style.
+ * assets/js/strategy.js lights its words up one after another as it scrolls up the screen.
+ */
+.apex-strategy {
+	border-top: 1px solid #232323;
+	border-bottom: 1px solid #232323;
+}
+
+.apex-strategy .apex-strategy__title {
+	margin: 0 0 1.875rem;
+	font-size: clamp(1.5rem, 2.2vw, 2rem);
+	font-weight: 700;
+	line-height: 1.15;
+	text-transform: uppercase;
+}
+
+.apex-strategy .apex-strategy__statement {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(2.625rem, 6.3vw, 5.875rem);
+	font-weight: 900;
+	font-style: italic;
+	line-height: 0.98;
+	letter-spacing: -0.005em;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+/* The red word is a <mark>; WordPress can strip its transparent background (see .apex-hero mark) */
+.apex-strategy mark {
+	background-color: transparent;
+}
+
+/* Description under the statement: light text, as under the hero heading, a little larger */
+.apex-strategy .apex-strategy__text {
+	margin: clamp(2rem, 3.4vw, 3rem) 0 0;
+	color: #e2e2e2;
+	font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+	font-weight: 300;
+	line-height: 1.6;
 }
 
 /*
