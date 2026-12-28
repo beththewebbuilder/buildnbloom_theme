@@ -10,6 +10,7 @@
  */
 function apex_register_pattern_category() {
 	register_block_pattern_category( 'apex-media', array( 'label' => __( 'Apex Media', 'apex-media' ) ) );
+	register_block_pattern_category( 'apex-projects', array( 'label' => __( 'Apex project sections', 'apex-media' ) ) );
 }
 add_action( 'init', 'apex_register_pattern_category' );
 
@@ -85,6 +86,7 @@ add_action( 'wp_enqueue_scripts', 'apex_enqueue_contact_links' );
  * - Apex strategy statement: the statement's words light up as it scrolls up the screen (assets/js/strategy.js)
  * - Apex our work: the project tiles wipe up into place as they scroll into view, and their photos move with a parallax (assets/js/work.js)
  * - Apex portfolio grid: the same tiles, and the filter buttons (assets/js/projects.js)
+ * - Project result: the number counts up, as in the stats bar
  *
  * @param string $block_content The block's HTML.
  * @param array  $block         The block, including its attributes.
@@ -101,6 +103,7 @@ function apex_enqueue_pattern_scripts( $block_content, $block ) {
 		'apex-strategy'    => array( 'strategy' ),
 		'apex-work'        => array( 'work' ),
 		'apex-projects'    => array( 'projects', 'work' ),
+		'apex-result'      => array( 'count-up' ),
 	);
 	$classes = preg_split( '/\s+/', $block['attrs']['className'] );
 
@@ -124,3 +127,44 @@ function apex_enqueue_pattern_scripts( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_core/group', 'apex_enqueue_pattern_scripts', 10, 2 );
+
+/**
+ * Scroll effects on project pages: the header photo, main film and photo strip (assets/js/project.js).
+ */
+function apex_enqueue_project_script() {
+	if ( is_singular( 'apex_project' ) ) {
+		wp_enqueue_script(
+			'apex-project',
+			get_theme_file_uri( 'assets/js/project.js' ),
+			array(),
+			wp_get_theme()->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'apex_enqueue_project_script' );
+
+/**
+ * Photos in a project's mosaic or strip open full screen when clicked, without having to turn on
+ * "Enlarge on click" for each one. Photos given a link of their own keep it.
+ *
+ * @param array         $parsed_block The block about to be drawn.
+ * @param array         $source_block The same block, unchanged.
+ * @param WP_Block|null $parent_block The block it's inside.
+ * @return array
+ */
+function apex_enlarge_gallery_photos( $parsed_block, $source_block, $parent_block ) {
+	if (
+		'core/image' === $parsed_block['blockName']
+		&& $parent_block && 'core/gallery' === $parent_block->name
+		&& in_array( 'apex-gallery', explode( ' ', $parent_block->attributes['className'] ?? '' ), true )
+		&& in_array( $parsed_block['attrs']['linkDestination'] ?? 'none', array( 'none', 'lightbox' ), true )
+	) {
+		$parsed_block['attrs']['lightbox'] = array( 'enabled' => true );
+	}
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'apex_enlarge_gallery_photos', 10, 3 );

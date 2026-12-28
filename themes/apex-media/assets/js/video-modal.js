@@ -1,6 +1,6 @@
 /**
  * Video pop-up: a button that links to a YouTube or Vimeo video (e.g. "Watch the showreel" in the
- * Apex hero) plays it in a pop-up over the page instead of leaving the site.
+ * Apex hero), or a film on a project page, plays it in a pop-up over the page instead of leaving the site.
  *
  * Without JavaScript, or with Ctrl/Cmd-click, the link still opens the video on YouTube or Vimeo.
  * Closes with the × button, the Escape key or a click outside the video, which also stops it.
@@ -66,14 +66,14 @@
 	}
 
 	document.addEventListener( 'click', function ( event ) {
-		var link = event.target.closest && event.target.closest( '.wp-block-button__link[href]' );
+		var link = event.target.closest && event.target.closest( '.wp-block-button__link[href], .apex-film' );
 		if ( ! link || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0 || ! window.HTMLDialogElement ) {
 			return;
 		}
 		var src = embedUrl( link.href );
 		if ( src ) {
 			event.preventDefault();
-			open( src, link.textContent.trim() || 'Video' );
+			open( src, link.getAttribute( 'aria-label' ) || link.textContent.trim() || 'Video' );
 		}
 	} );
 }() );

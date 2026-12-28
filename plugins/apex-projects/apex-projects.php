@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name:       Apex Projects
- * Description:       Apex Media's projects (case studies): adds Projects to the admin menu, with project types, a one-line description and a result for each. The Apex Media theme shows them on the Portfolio page.
+ * Description:       Apex Media's projects (case studies): adds Projects to the admin menu, with project types, a description, result, main film, client logo and website for each. The Apex Media theme shows them on the Portfolio page and on their own pages.
  * Requires at least: 6.7
  * Requires PHP:      7.4
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:            Bethany Luffman
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,6 +14,13 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/blocks.php';
+
+// WordPress also passes the field's name, which sanitize_url() would take for a list of allowed protocols
+function apex_projects_sanitize_link( $link ) {
+	return sanitize_url( $link, array( 'http', 'https' ) );
+}
 
 // Projects live at /portfolio/project-name/. The Portfolio page itself is an ordinary page.
 function apex_projects_register() {
@@ -41,9 +48,6 @@ function apex_projects_register() {
 			'rewrite'      => array( 'slug' => 'portfolio', 'with_front' => false ),
 			'menu_icon'    => 'dashicons-format-video',
 			'supports'     => array( 'title', 'editor', 'thumbnail', 'custom-fields', 'revisions' ),
-			'template'     => array(
-				array( 'core/paragraph', array( 'placeholder' => __( 'Tell the story of the project. Add photos, videos and quotes with the + button…', 'apex-projects' ) ) ),
-			),
 		)
 	);
 
@@ -66,17 +70,28 @@ function apex_projects_register() {
 		)
 	);
 
-	// Edited in the "Project details" panel (editor.js) and shown by the theme with block bindings
-	foreach ( array( 'apex_project_line', 'apex_project_result' ) as $key ) {
+	// Edited in the "Project details" and "Client" panels (editor.js) and shown by blocks.php and the theme
+	$fields = array(
+		'apex_project_line'         => 'sanitize_text_field',
+		'apex_project_result'       => 'sanitize_text_field',
+		'apex_project_film'         => 'apex_projects_sanitize_link',
+		'apex_project_film_title'   => 'sanitize_text_field',
+		'apex_project_header_photo' => 'absint',
+		'apex_project_logo'         => 'absint',
+		'apex_project_logo_style'   => 'sanitize_key',
+		'apex_project_website'      => 'apex_projects_sanitize_link',
+	);
+	foreach ( $fields as $key => $sanitize ) {
+		$is_image = 'absint' === $sanitize;
 		register_post_meta(
 			'apex_project',
 			$key,
 			array(
-				'type'              => 'string',
+				'type'              => $is_image ? 'integer' : 'string',
 				'single'            => true,
-				'default'           => '',
+				'default'           => $is_image ? 0 : '',
 				'show_in_rest'      => true,
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => $sanitize,
 				'auth_callback'     => function () {
 					return current_user_can( 'edit_posts' );
 				},
@@ -115,7 +130,7 @@ function apex_projects_redirect_types() {
 }
 add_action( 'template_redirect', 'apex_projects_redirect_types' );
 
-// The "Project details" panel, only when editing a project
+// The "Project details" and "Client" panels, only when editing a project
 function apex_projects_editor_assets() {
 	$screen = get_current_screen();
 	if ( ! $screen || 'apex_project' !== $screen->post_type ) {
@@ -124,7 +139,7 @@ function apex_projects_editor_assets() {
 	wp_enqueue_script(
 		'apex-projects-editor',
 		plugins_url( 'editor.js', __FILE__ ),
-		array( 'wp-components', 'wp-core-data', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-plugins' ),
+		array( 'wp-block-editor', 'wp-components', 'wp-core-data', 'wp-data', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-plugins' ),
 		filemtime( plugin_dir_path( __FILE__ ) . 'editor.js' ),
 		true
 	);

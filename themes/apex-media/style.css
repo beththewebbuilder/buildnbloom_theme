@@ -6,7 +6,7 @@ Author URI: https://bethanyfowler.me/
 Description: Apex Media's brand on the Build'n'Bloom Base theme: black and white with a red accent, Barlow Condensed headings, outlined buttons and a full-screen menu.
 Requires at least: 6.6
 Requires PHP: 7.4
-Version: 2.2.2
+Version: 2.3.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: apex-media
@@ -1040,51 +1040,6 @@ Text Domain: apex-media
 }
 
 /*
- * The top of each project (templates/single-apex_project.html): a very large heading with the
- * description, result and types to its right
- */
-.apex-heading {
-	padding-block: clamp(4rem, 8vw, 7.5rem) clamp(2.5rem, 5vw, 4rem);
-}
-
-.apex-heading .apex-heading__row {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 1.375rem 3.75rem;
-}
-
-.apex-heading h1 {
-	flex: 1 1 min(35rem, 100%);
-	margin: 0;
-	font-size: clamp(3.25rem, 9vw, 7.5rem);
-	font-weight: 900;
-	font-style: italic;
-	line-height: 0.88;
-	letter-spacing: -0.005em;
-	text-transform: uppercase;
-	text-wrap: balance;
-	overflow-wrap: break-word;
-}
-
-.apex-heading .apex-heading__intro {
-	flex: 0 1 26rem;
-	margin: 0;
-	color: #f0eeec;
-	font-size: 1.125rem;
-	line-height: 1.6;
-}
-
-.apex-heading__intro > * {
-	margin-block: 0.75rem 0;
-}
-
-.apex-heading__intro > :first-child {
-	margin-top: 0;
-}
-
-/*
  * Apex portfolio grid (patterns/projects.php): every project, with filter buttons above. The tiles look
  * and move like Our work's (assets/js/work.js), but are built from WordPress's own blocks in a Query Loop.
  * assets/js/projects.js turns the list of project types into buttons and hides tiles that don't match.
@@ -1254,7 +1209,7 @@ Text Domain: apex-media
 	line-height: 1.35;
 }
 
-:is(.apex-projects__result, .apex-project__result) {
+.apex-projects__result {
 	width: fit-content;
 	padding: 0.25rem 0.6875rem;
 	border-radius: 4px;
@@ -1270,7 +1225,7 @@ Text Domain: apex-media
 }
 
 /* Projects without a description or result */
-:is(.apex-projects__line, .apex-projects__result, .apex-project__result):empty {
+:is(.apex-projects__line, .apex-projects__result):empty {
 	display: none;
 }
 
@@ -1337,21 +1292,15 @@ Text Domain: apex-media
 }
 
 /*
- * A project's own page (templates/single-apex_project.html)
+ * Project pages (templates/single-apex_project.html). The header and films are blocks from the Apex
+ * Projects plugin; the sections under them are the "Apex project sections" patterns (patterns/project-*.php).
  */
-.apex-project .apex-project__types {
-	color: #b5b5b5;
-	font-size: 0.9375rem;
+.apex-project {
+	--apex-gutter: max(var(--wp--style--root--padding-left, 1.5rem), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
 }
 
-.apex-project .apex-project__photo img {
-	aspect-ratio: 16 / 9;
-	object-fit: cover;
-	border-radius: 16px;
-}
-
-.apex-project > .entry-content {
-	margin-top: var(--wp--preset--spacing--60);
+.apex-project > * {
+	margin-block: 0;
 }
 
 /* Theme links are black, which would vanish here */
@@ -1371,6 +1320,625 @@ Text Domain: apex-media
 .apex-project .is-style-outline .wp-block-button__link:hover {
 	background-color: #f0eeec;
 	color: #0a0a0a;
+}
+
+/* Header: back link, then the name across the full width */
+.apex-project-header__back {
+	padding: 1.75rem var(--apex-gutter) 0;
+}
+
+.apex-project-header__back a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6875rem;
+	min-height: 2.875rem;
+	padding: 0 1.25rem;
+	border: 1px solid #8b8987;
+	background: rgba(8, 8, 8, 0.62);
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.apex-project-header__back a::before {
+	content: "←" / "";
+}
+
+.apex-project-header__back a:hover {
+	background: #f0eeec;
+	color: #0a0a0a;
+}
+
+.apex-project-header__title {
+	padding: clamp(2rem, 4vw, 3.25rem) var(--apex-gutter) clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.apex-project-header h1 {
+	max-width: none;
+	margin: 0;
+	font-size: clamp(3.25rem, 9vw, 7.5rem);
+	font-weight: 900;
+	font-style: italic;
+	line-height: 0.88;
+	letter-spacing: -0.005em;
+	text-transform: uppercase;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+/* Header with a full-width photo: the name sits over the bottom of it. As the page scrolls,
+   assets/js/project.js raises --apex-shrink from 0 to 1, drawing the photo in to a rounded frame. */
+.apex-project-header__photo {
+	--apex-shrink: 0;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-height: clamp(30rem, calc(100svh - 12rem), 46rem);
+}
+
+.apex-project-header__frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	clip-path: inset(calc(var(--apex-shrink) * 22px) calc(var(--apex-shrink) * 26px) round calc(var(--apex-shrink) * 22px));
+}
+
+.apex-project-header__frame img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 40%;
+	transform: scale(calc(1 + var(--apex-shrink) * 0.1));
+}
+
+.apex-project-header__frame::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0, rgba(0, 0, 0, 0.42) 42%, rgba(0, 0, 0, 0) 72%);
+}
+
+.apex-project-header__photo > :not(.apex-project-header__frame) {
+	position: relative;
+	z-index: 2;
+}
+
+.apex-project-header__photo .apex-project-header__title {
+	padding-bottom: 3.5rem;
+}
+
+/* White viewfinder corners, as on the Full-service frame */
+:is(.apex-project-header__frame, .apex-film__cover, .apex-behind .wp-block-image)::after {
+	content: "";
+	position: absolute;
+	inset: 1.25rem;
+	z-index: 2;
+	--apex-corner: linear-gradient(#fff, #fff);
+	background:
+		var(--apex-corner) left top / 26px 2px,
+		var(--apex-corner) left top / 2px 26px,
+		var(--apex-corner) right top / 26px 2px,
+		var(--apex-corner) right top / 2px 26px,
+		var(--apex-corner) left bottom / 26px 2px,
+		var(--apex-corner) left bottom / 2px 26px,
+		var(--apex-corner) right bottom / 26px 2px,
+		var(--apex-corner) right bottom / 2px 26px;
+	background-repeat: no-repeat;
+	pointer-events: none;
+}
+
+.apex-project-header__frame::after {
+	inset: 2.75rem 3rem;
+	opacity: clamp(0, calc(var(--apex-shrink) * 2.5), 1);
+}
+
+/* Header with a main film. --apex-grow goes from 0 to 1 as the film comes up the screen. */
+.apex-project-header__film {
+	--apex-grow: 1;
+	padding: clamp(1.5rem, 3vw, 2.5rem) var(--apex-gutter) var(--wp--preset--spacing--60);
+}
+
+.apex-project-header__film .apex-film {
+	transform: scale(calc(0.84 + 0.16 * var(--apex-grow)));
+	transform-origin: 50% 0;
+}
+
+/* Client: logo, website and project types in a row */
+.apex-client {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 2rem;
+	margin-inline: var(--apex-gutter);
+	padding-block: 1.25rem;
+	border-bottom: 1px solid #333;
+}
+
+.apex-project-header.is-film .apex-client {
+	border-top: 1px solid #333;
+}
+
+.apex-client__logo {
+	display: block;
+	line-height: 0;
+}
+
+.apex-client__logo img {
+	width: auto;
+	max-width: 11rem;
+	height: auto;
+	max-height: 4.5rem;
+	object-fit: contain;
+}
+
+.apex-client__logo.is-white img {
+	filter: brightness(0) invert(1);
+}
+
+.apex-client__logo.is-panel {
+	padding: 0.75rem 1rem;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.apex-client__link {
+	font-weight: 600;
+	text-underline-offset: 0.25em;
+}
+
+.apex-client__link::after {
+	content: " ↗" / "";
+}
+
+.apex-client__types {
+	margin-left: auto;
+	color: #b5b5b5;
+}
+
+.apex-client__types a {
+	text-decoration: none;
+}
+
+.apex-project .apex-client a:hover {
+	color: #ff4545;
+}
+
+/* A film: cover photo with a play button, then its title and caption */
+.apex-film {
+	display: block;
+	text-decoration: none;
+}
+
+.apex-film__cover {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	border-radius: 14px;
+	background: #161616;
+}
+
+.apex-film__cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.apex-film:hover .apex-film__cover img {
+	scale: 1.03;
+}
+
+.apex-film__play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	width: clamp(4rem, 7vw, 4.75rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #e81c1c;
+	translate: -50% -50%;
+}
+
+.apex-project-header__film .apex-film__play {
+	width: clamp(4rem, 7vw, 7rem);
+}
+
+.apex-film__play::before {
+	content: "";
+	width: 30%;
+	margin-left: 8%;
+	aspect-ratio: 13 / 15;
+	background: #fff;
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.apex-film:hover .apex-film__play {
+	background: #c81212;
+}
+
+.apex-film:focus-visible {
+	outline: 3px solid #ff4545;
+	outline-offset: 6px;
+}
+
+.apex-film__text {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.125rem 1.25rem;
+	padding-top: 1rem;
+}
+
+.apex-film__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.75rem;
+	font-weight: 700;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.apex-film__caption {
+	color: #cfccc9;
+}
+
+/* Sections. Ones on the page's own black share the space between them. */
+.apex-project-section {
+	margin-block: 0;
+	padding-block: var(--wp--preset--spacing--60);
+}
+
+.apex-project-section:not(.apex-result, .apex-quote) + .apex-project-section:not(.apex-result, .apex-quote) {
+	padding-top: 0;
+}
+
+.apex-project-header.is-film + .entry-content > .apex-project-section:not(.apex-result, .apex-quote):first-child {
+	padding-top: 0;
+}
+
+:is(.apex-project-section, .apex-more) h2 {
+	margin: 0;
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+/* Text and other blocks added outside a section */
+.apex-project > .entry-content > :not(.alignfull):first-child {
+	margin-top: var(--wp--preset--spacing--60);
+}
+
+.apex-project > .entry-content > :not(.alignfull):last-child {
+	margin-bottom: var(--wp--preset--spacing--60);
+}
+
+/* Introduction */
+.apex-intro__row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 2.5rem clamp(2.5rem, 7vw, 6.875rem);
+}
+
+.apex-intro .apex-intro__text {
+	flex: 1 1 min(30rem, 100%);
+	max-width: 47.5rem;
+}
+
+.apex-intro .apex-intro__list {
+	flex: 0 1 22.5rem;
+	margin: 0;
+}
+
+.apex-intro .apex-intro__lead {
+	font-size: clamp(1.375rem, 2.1vw, 1.8125rem);
+	line-height: 1.42;
+	text-wrap: pretty;
+}
+
+.apex-intro .apex-intro__list h2 {
+	font-size: 1.625rem;
+}
+
+.apex-intro__list ul {
+	margin: 0.875rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.apex-intro__list li {
+	padding-block: 0.8125rem;
+	border-top: 1px solid #333;
+}
+
+/* Films */
+.apex-films .apex-films__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+	gap: 2rem;
+	margin-top: 2rem;
+}
+
+.apex-films__grid > * {
+	margin: 0;
+}
+
+/*
+ * Photo mosaic, for any number of photos: rows of 8 + 4, 5 + 3 + 4, 4 + 8 and 6 + 6 twelfths, repeated. A last
+ * row that isn't full is stretched to fill the width. !important beats WordPress's own gallery widths.
+ */
+.apex-photos .apex-gallery {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 0.625rem;
+	margin-top: 2rem;
+}
+
+.apex-project .apex-gallery .wp-block-image {
+	position: relative;
+	width: auto !important;
+	margin: 0 !important;
+	overflow: hidden;
+	border-radius: 10px;
+	background: #161616;
+}
+
+.apex-project .apex-gallery .wp-block-image img {
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover;
+	transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.apex-project .apex-gallery .wp-block-image:hover img {
+	scale: 1.03;
+}
+
+.apex-photos .apex-gallery .wp-block-image {
+	grid-column: span 6;
+	height: 25.625rem !important;
+}
+
+.apex-photos .apex-gallery .wp-block-image:is(:nth-child(9n+1), :nth-child(9n+2), :nth-child(9n+6), :nth-child(9n+7)) {
+	height: 35rem !important;
+}
+
+.apex-photos .apex-gallery .wp-block-image:is(:nth-child(9n+1), :nth-child(9n+7)) { grid-column: span 8; }
+.apex-photos .apex-gallery .wp-block-image:is(:nth-child(9n+2), :nth-child(9n+5), :nth-child(9n+6)) { grid-column: span 4; }
+.apex-photos .apex-gallery .wp-block-image:nth-child(9n+3) { grid-column: span 5; }
+.apex-photos .apex-gallery .wp-block-image:nth-child(9n+4) { grid-column: span 3; }
+
+/* One left over, then two left over in the row of three */
+.apex-photos .apex-gallery .wp-block-image:is(:nth-child(9n+1), :nth-child(9n+3), :nth-child(9n+6), :nth-child(9n+8)):last-child { grid-column: span 12; }
+
+.apex-photos .apex-gallery .wp-block-image:is(:nth-child(9n+3):nth-last-child(2), :nth-child(9n+4):last-child) { grid-column: span 6; }
+
+@media (max-width: 860px) {
+	.apex-photos .apex-gallery .wp-block-image:nth-child(n) {
+		grid-column: 1 / -1;
+		height: auto !important;
+		max-height: 125vw; /* whole photos, but very tall ones are cropped */
+	}
+}
+
+/* Full-screen photo viewer: WordPress's own, which takes the site's white background */
+.single-apex_project .wp-lightbox-overlay .scrim {
+	background-color: #0a0a0a !important;
+	opacity: 0.96;
+}
+
+.single-apex_project .wp-lightbox-overlay button {
+	color: #fff;
+	fill: #fff !important;
+}
+
+/* Photo strip: a row to swipe, or, with assets/js/project.js, one that slides as the page scrolls (.is-pinned) */
+.apex-strip .apex-strip__track {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0.875rem;
+	margin-top: 2rem;
+	padding-inline: var(--apex-gutter);
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	scroll-padding-inline: var(--apex-gutter);
+	scrollbar-color: #555 transparent;
+	scrollbar-width: thin;
+}
+
+.apex-project .apex-strip__track .wp-block-image {
+	flex: none !important;
+	height: min(54vw, 27.5rem);
+	aspect-ratio: 3 / 2;
+	scroll-snap-align: start;
+}
+
+.apex-strip.is-pinned {
+	padding-block: 0;
+}
+
+.apex-strip.is-pinned .apex-strip__stage {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 4.5rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	height: min(48.75rem, calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 4.5rem));
+	margin-block: 0;
+	overflow: clip;
+}
+
+.apex-strip.is-pinned .apex-strip__stage > :first-child {
+	width: 100%;
+}
+
+.apex-strip.is-pinned .apex-strip__track {
+	align-self: flex-start;
+	width: max-content;
+	max-width: none;
+	overflow: visible;
+	padding-inline: max(var(--wp--style--root--padding-left, 1.5rem), calc((100vw - var(--wp--style--global--wide-size, 1200px)) / 2));
+	will-change: transform;
+}
+
+.apex-strip.is-pinned .apex-strip__track .wp-block-image {
+	height: min(32.5rem, calc(100vh - 17rem));
+}
+
+/* Result */
+.apex-result__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem 4rem;
+}
+
+.apex-result .apex-result__figure {
+	flex: 1 1 min(33rem, 100%);
+	min-width: 0; /* count-up.js holds the number's width, which would push the text onto a new line */
+}
+
+.apex-result .apex-stats__number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(5rem, 14vw, 12.5rem);
+	font-weight: 900;
+	font-style: italic;
+	line-height: 0.84;
+	font-variant-numeric: tabular-nums;
+}
+
+.apex-result .apex-stats__number sup {
+	font-size: 0.5em;
+	line-height: 0;
+	vertical-align: 0.55em;
+}
+
+.apex-result .apex-result__label {
+	margin: 0.875rem 0 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(1.625rem, 2.6vw, 2.375rem);
+	font-weight: 700;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.apex-result .apex-result__text {
+	flex: 0 1 26rem;
+	margin: 0;
+	font-size: 1.25rem;
+	line-height: 1.5;
+}
+
+/* Quote: the big line is the strategy statement's (.apex-strategy above, with its script) */
+.apex-quote {
+	background: #101010;
+}
+
+.apex-quote .wp-block-quote {
+	margin-block: 0;
+	padding: 0;
+	border: 0;
+	font-style: normal;
+}
+
+.apex-quote .apex-quote__text {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+	gap: 1.5rem clamp(2rem, 5vw, 5rem);
+	margin-top: clamp(2.25rem, 4vw, 3.5rem);
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+
+.apex-quote__text p {
+	margin: 0;
+}
+
+.apex-quote cite {
+	display: block;
+	margin-top: 2.25rem;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.75rem;
+	font-weight: 700;
+	font-style: normal;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+/* Behind the scenes */
+.apex-behind .apex-behind__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.75rem clamp(2rem, 5vw, 5rem);
+}
+
+.apex-behind .wp-block-image {
+	position: relative;
+	flex: 1 1 min(35rem, 100%);
+	margin: 0;
+	overflow: hidden;
+	aspect-ratio: 3 / 2;
+	border-radius: 14px;
+}
+
+.apex-behind .wp-block-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.apex-behind .apex-behind__text {
+	flex: 1 1 18rem;
+	margin: 0;
+}
+
+.apex-behind__text p {
+	margin: 1.125rem 0 0;
+	font-size: 1.125rem;
+}
+
+/* More projects: three tiles the same size, styled as in the portfolio grid */
+.apex-more {
+	padding-block: clamp(4rem, 7vw, 6.5rem);
+	border-top: 1px solid #232323;
+}
+
+.apex-more__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem 3rem;
+	margin-bottom: 2.25rem;
+}
+
+.apex-more__head > * {
+	margin: 0;
+}
+
+@media (min-width: 861px) {
+	.apex-more .apex-more__grid > .wp-block-post {
+		grid-column: span 4 !important;
+		height: 20.625rem !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.apex-film__cover img,
+	.apex-project .apex-gallery .wp-block-image img {
+		transition: none;
+	}
 }
 
 /*

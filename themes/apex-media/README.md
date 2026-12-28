@@ -34,7 +34,10 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `parts/contact.html` | The contact pattern as a template part, at the end of project pages and pages using the template below |
 | `templates/page-contact-form.html` | Template for full-width pages that end with the contact section and its form |
 | `assets/js/contact-links.js` | Makes "Start a project" links go to the contact section on the page being viewed, if it has one, instead of the homepage's |
-| `templates/single-apex_project.html` | The page for a single project |
+| `templates/single-apex_project.html` | The page for a single project: the header, the sections added to it, More projects and the contact section |
+| `patterns/project-*.php` | **Apex project sections**: the sections for project pages, and two ready-made layouts of them |
+| `patterns/more-projects.php` | The three newest other projects, at the end of every project page (not in the inserter) |
+| `assets/js/project.js` | Scroll effects on project pages: the header photo, main film and photo strip |
 | `patterns/contact.php` | **Apex contact**: closing section with phone, email and studio beside the enquiry form (the Contact Form 7 form titled "Apex enquiry") |
 | `functions.php` | Registers the Apex Media pattern category, uses the red A as the favicon until a Site Icon is chosen, and stops Contact Form 7 adding paragraphs inside the enquiry form |
 | `styles/*.json` | Colour palette presets: **Apex Dark** and **Apex Red Header** |
@@ -128,7 +131,27 @@ The photos are the 1024px versions from the current site's media library, like t
 
 Projects come from the **Apex Projects** plugin (`plugins/apex-projects`), kept separate from the theme so they aren't lost if the theme changes.
 
-**To add a project:** Projects → Add New. Enter the client as the title, set the Main photo, tick the Project types, fill in the Project details panel (one-line description, and a result if there is one), add the case study and publish. It then appears on the Portfolio page, newest first (by publish date), and gets its own page at `/portfolio/project-name/`.
+**To add a project:** Projects → Add New. Enter the client as the title, set the Main photo, tick the Project types, fill in the Project details and Client panels, add the sections it has content for and publish. It then appears on the Portfolio page, newest first (by publish date), and gets its own page at `/portfolio/project-name/`.
+
+**Project pages** change with what each project has. Everything in the two panels is optional, and anything left empty isn't shown. The one-line description and result only show on the project's tiles, not on its own page:
+
+- **Main film link** (YouTube or Vimeo): the page opens with the title and then the film, large. Without a film it opens with a full-width photo and the title over it.
+- **Header photo or film cover**: used at the top instead of the main photo.
+- **Client logo and website**: shown in a row under the title. The logo links to the website too. Pages are black, so a dark logo can be shown all white or on a white background. Crop logo files close to the logo.
+
+**Sections** are under Patterns → Apex project sections. **Project page: photo-led** and **Project page: film-led** add several at once; delete the ones that aren't needed.
+
+| Section | For |
+| --- | --- |
+| Project introduction | Opening text, with a "What we did" list |
+| Project films | One or more films side by side, using the Film block. Without a cover photo a film uses the main photo |
+| Project photo mosaic | Any number of photos, big and small |
+| Project photo strip | Five or more landscape photos that slide sideways as the page scrolls (swipe on phones) |
+| Project result | One very big number that counts up |
+| Project quote | A client's quote, with its best line very large |
+| Project behind the scenes | One photo beside a heading and sentence |
+
+Photos in a mosaic or strip open full screen when clicked. The header and Film blocks are in the plugin (`blocks.php`), their styles in this theme.
 
 **To make the Portfolio page:** add a page with the address `portfolio`, choose the **Apex Portfolio page** pattern and the **Page with contact form (full width)** template. The project type links go to `/portfolio/`, so the address matters.
 
