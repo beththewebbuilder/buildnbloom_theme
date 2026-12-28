@@ -10,7 +10,7 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 |---|---|
 | `theme.json` | Content up to 1200px wide (as in the homepage concept) with 16–48px side padding, Apex colours (black, white, red `#b70000`), Barlow Condensed and system fonts, heading sizes, outlined white/black buttons with square corners and capitals |
 | `parts/header.html` | Black header that stays at the top: logo on the left, then the menu, phone number and "Start a project". Below 1024px the menu becomes a button on the left that opens it full screen |
-| `parts/footer.html`, `patterns/footer.php` | Black footer: logo and a line about Apex, the menu under "Explore", phone, email and a contact link under "Get in touch", then the copyright and Build'n'Bloom credit |
+| `parts/footer.html`, `patterns/footer.php` | Slim black footer: logo, menu and social media icons in a row, then the copyright and Build'n'Bloom credit |
 | `style.css` | Header layout, the full-screen menu styling, and the styling for each Apex pattern |
 | `patterns/logo.php`, `patterns/header-actions.php` | Parts of the header (not in the inserter): the logo, and the phone number and "Start a project" button, which goes to the contact section on the homepage |
 | `assets/images/apex-logo.png` | The APEX logo, trimmed and resized from the old theme's `Apex_Logo.png`. White lettering, so it needs a dark header |
@@ -55,7 +55,7 @@ Everything else (other templates, page layout) comes from the parent theme.
 1. Upload `bnb_base_theme` and `apex-media` to `wp-content/themes`, and install the Build'n'Bloom Gutenberg Blocks and Apex Projects plugins.
 2. Activate **Apex Media** under Appearance → Themes.
 3. **Logo:** the header shows the APEX logo that comes with the theme, so there's nothing to set up. To use a different logo, set a Site Logo (add a Site Logo block anywhere in the Site Editor and upload the image) and the header uses that instead.
-4. **Menu:** Appearance → Editor → Navigation, and edit the menu: add, remove and reorder its links there. The header shows that menu as links on desktop and in the full-screen menu on phones. The footer shows a menu under "Explore" too: select it in Appearance → Editor → Patterns → Footer to choose a different menu for it. Until a menu is made, WordPress lists every page. The phone number and "Start a project" button are in `patterns/header-actions.php`. The footer's about line and contact details are in `patterns/footer.php`, and its copyright line uses the site title from Settings → General.
+4. **Menu:** Appearance → Editor → Navigation, and edit the menu: add, remove and reorder its links there. The header shows that menu as links on desktop and in the full-screen menu on phones. The footer shows a menu too: select it in Appearance → Editor → Patterns → Footer to choose a different menu for it. Until a menu is made, WordPress lists every page. The phone number and "Start a project" button are in `patterns/header-actions.php`. The footer's social media icons are in `patterns/footer.php`: add an address (`"url"`) to Facebook, LinkedIn or TikTok and its icon appears. Its copyright line uses the site title from Settings → General.
 5. **Site icon:** the red A favicon comes with the theme, so there's nothing to set up. To use a different one, choose it in Settings → General → Site Icon.
 6. **Homepage:** Settings → Reading → "A static page", and choose the Home page. Set full-width pages like Home to the **Page without title (full width)** template so a Hero block can sit right under the header.
 
@@ -143,7 +143,7 @@ The photos are the 1024px versions from the current site's media library, like t
 
 ## About page
 
-**To make it:** add a page with the address `about` (the footer links to it), choose the **Apex About page** pattern and the **Page with contact form (full width)** template.
+**To make it:** add a page with the address `about`, choose the **Apex About page** pattern and the **Page with contact form (full width)** template.
 
 **Team:** to add someone, duplicate a person and change the photo, name, role and bio. Three fit in a row on desktop and more wrap onto the next. Photos are cropped nearly square: set the focal point in the Image settings if a head is cut off.
 
