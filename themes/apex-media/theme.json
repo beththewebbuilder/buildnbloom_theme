@@ -83,5 +83,14 @@
 				}
 			}
 		}
-	}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "contact", "title": "Contact section", "area": "uncategorized" }
+	],
+	"customTemplates": [
+		{ "name": "page-no-title", "title": "Page without title (full width)", "postTypes": [ "page" ] },
+		{ "name": "page-contact-form", "title": "Page with contact form (full width)", "postTypes": [ "page" ] }
+	]
 }

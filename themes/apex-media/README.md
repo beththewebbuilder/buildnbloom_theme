@@ -28,15 +28,22 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `patterns/fullservice.php` | **Apex full-service production**: heading and intro, then four services with titles and descriptions beside a photo frame that changes as you scroll |
 | `patterns/work.php` | **Apex our work**: heading with a portfolio button beside it, then six recent projects as a mosaic of rounded photo tiles with the client, type of work and a result |
 | `patterns/testimonials.php` | **Apex testimonials**: three client reviews side by side, each with a small photo of the person beside their name, role and a link to the project; they swipe on phones |
+| `patterns/page-heading.php` | **Apex page heading**: red label and heading, styled like the homepage sections, for the top of inside pages |
+| `patterns/projects.php`, `assets/js/projects.js` | **Apex portfolio grid**: every project as a mosaic of photo tiles, with buttons to filter them by type |
+| `patterns/page-portfolio.php` | **Apex Portfolio page**: the page heading and portfolio grid together |
+| `parts/contact.html` | The contact pattern as a template part, at the end of project pages and pages using the template below |
+| `templates/page-contact-form.html` | Template for full-width pages that end with the contact section and its form |
+| `assets/js/contact-links.js` | Makes "Start a project" links go to the contact section on the page being viewed, if it has one, instead of the homepage's |
+| `templates/single-apex_project.html` | The page for a single project |
 | `patterns/contact.php` | **Apex contact**: closing section with phone, email and studio beside the enquiry form (the Contact Form 7 form titled "Apex enquiry") |
 | `functions.php` | Registers the Apex Media pattern category, uses the red A as the favicon until a Site Icon is chosen, and stops Contact Form 7 adding paragraphs inside the enquiry form |
 | `styles/*.json` | Colour palette presets: **Apex Dark** and **Apex Red Header** |
 
-Everything else (templates, page layout) comes from the parent theme.
+Everything else (other templates, page layout) comes from the parent theme.
 
 ## Setting up the site
 
-1. Upload `bnb_base_theme` and `apex-media` to `wp-content/themes`, and install the Build'n'Bloom Gutenberg Blocks plugin.
+1. Upload `bnb_base_theme` and `apex-media` to `wp-content/themes`, and install the Build'n'Bloom Gutenberg Blocks and Apex Projects plugins.
 2. Activate **Apex Media** under Appearance → Themes.
 3. **Logo:** the header shows the APEX logo that comes with the theme, so there's nothing to set up. To use a different logo, set a Site Logo (add a Site Logo block anywhere in the Site Editor and upload the image) and the header uses that instead.
 4. **Menu:** Appearance → Editor → Navigation, and edit the menu: add, remove and reorder its links there. The header shows that menu as links on desktop and in the full-screen menu on phones. The footer shows a menu under "Explore" too: select it in Appearance → Editor → Patterns → Footer to choose a different menu for it. Until a menu is made, WordPress lists every page. The phone number and "Start a project" button are in `patterns/header-actions.php`. The footer's about line and contact details are in `patterns/footer.php`, and its copyright line uses the site title from Settings → General.
@@ -117,6 +124,20 @@ As the tiles scroll into view, each one wipes up into place, uncovered from the 
 
 The photos are the 1024px versions from the current site's media library, like the logos in the trusted by pattern. Each tile links to its case study on this site.
 
+## Projects and the Portfolio page
+
+Projects come from the **Apex Projects** plugin (`plugins/apex-projects`), kept separate from the theme so they aren't lost if the theme changes.
+
+**To add a project:** Projects → Add New. Enter the client as the title, set the Main photo, tick the Project types, fill in the Project details panel (one-line description, and a result if there is one), add the case study and publish. It then appears on the Portfolio page, newest first (by publish date), and gets its own page at `/portfolio/project-name/`.
+
+**To make the Portfolio page:** add a page with the address `portfolio`, choose the **Apex Portfolio page** pattern and the **Page with contact form (full width)** template. The project type links go to `/portfolio/`, so the address matters.
+
+The filter buttons list every type that has a project, in alphabetical order. A filtered view can be linked to, e.g. `/portfolio/?type=film`. The grid shows up to 100 projects, in rows of two, three and two tiles; a last row that isn't full stretches to fit. The tiles use the same wipe and parallax as Our work.
+
+**The contact section** at the end of these pages is a template part, so editing it once (Appearance → Editor → Patterns → Contact section) changes it on every project and every page using that template. The homepage has its own copy, in the page itself.
+
+The homepage's Our work section is still edited by hand.
+
 ## Apex testimonials pattern
 
 "Don't take our word for it": three reviews in a Carousel of Review Items. All three show on desktop, two on tablets and one on phones, with dots to swipe between them. The section is a slightly lighter band with a thin line above. Each review has a thin line above it, then the quote, then a small square photo beside the person's name (in the heading font), role and a "See the project →" link to the case study. The people line up along the bottom of the row however long the quotes are. The photo is cropped around the focal point set in the review's Image settings (set to the face for these photos); without a photo the name starts at the left. In the person's name and role (the Review Item's author), the bold part is the name and the line after it (Shift+Enter) is the role. A company, if one is filled in, shows small above the quote.
@@ -125,7 +146,7 @@ The reviews are single sentences from the testimonials on the Van Haven, Autobea
 
 ## Apex contact pattern
 
-The page's closing section: "Ready to make something great?", a line about replying with ideas and a rough budget, and the phone number, email and studio, with the enquiry form beside them. On phones the form sits underneath. The bold word in each contact line is its label. The section has the anchor `contact`. Every "Start a project" (header, hero and footer) links to `#contact` on the homepage, so put this pattern on the homepage. The page glides down to it and stops just below the sticky header.
+The page's closing section: the red "Work With Us" label, "Ready to make something great?", a line promising a reply within 24 hours, and the phone number, email and studio, with the enquiry form beside them. On phones the form sits underneath. The bold word in each contact line is its label. The section has the anchor `contact`. Every "Start a project" (header, hero and footer) goes to the contact section on the page being viewed, or to the homepage's if the page doesn't have one, so keep this pattern on the homepage. Use only one per page: pages with the **Page with contact form** template already have it. The page glides down to it and stops just below the sticky header.
 
 The form is the **Contact Form 7** form titled **Apex enquiry**, so the form must keep that title. To set it up, add a new form under Contact → Add New, title it `Apex enquiry` and replace its Form tab with:
 

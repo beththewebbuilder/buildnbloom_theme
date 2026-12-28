@@ -1,5 +1,5 @@
 /**
- * Our work (patterns/work.php) project tiles:
+ * Project tiles in Our work (patterns/work.php) and the Portfolio grid (patterns/projects.php):
  *
  * - Wipe in: tiles wipe up into place as they scroll into view. Each one is uncovered from the
  *   bottom up while rising a little, the tiles in a row one just after another. Tiles already on
@@ -17,8 +17,8 @@
 	var STAGGER = 90; // ms between tiles revealed together
 	var DEPTH = 0.07; // how far the photos move: 7% of their height per screen height scrolled
 
-	document.querySelectorAll( '.apex-work__grid' ).forEach( function ( grid ) {
-		var tiles = Array.prototype.slice.call( grid.querySelectorAll( ':scope > .wp-block-build-n-bloom-blocks-grid-card' ) );
+	document.querySelectorAll( '.apex-work__grid, .apex-projects__grid' ).forEach( function ( grid ) {
+		var tiles = Array.prototype.slice.call( grid.querySelectorAll( ':scope > :is(.wp-block-build-n-bloom-blocks-grid-card, .wp-block-post)' ) );
 		if ( ! tiles.length ) {
 			return;
 		}
@@ -78,7 +78,7 @@
 
 	function parallax( grid, tiles ) {
 		var photos = tiles.map( function ( tile ) {
-			return tile.querySelector( '.bnb-card__media img' );
+			return tile.querySelector( '.bnb-card__media img, .apex-projects__photo img' );
 		} );
 
 		// The taller photos (see .has-parallax in style.css)

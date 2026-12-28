@@ -20,6 +20,18 @@ add_action( 'init', 'apex_register_pattern_category' );
 add_filter( 'wpcf7_autop_or_not', '__return_false' );
 
 /**
+ * Shows the enquiry form in the contact template part (parts/contact.html). WordPress runs a template
+ * part's shortcodes before it fills in patterns, so the one in the contact pattern would show as text.
+ *
+ * @param string $block_content The Shortcode block's HTML.
+ * @return string
+ */
+function apex_render_form_shortcode( $block_content ) {
+	return has_shortcode( $block_content, 'contact-form-7' ) ? do_shortcode( shortcode_unautop( $block_content ) ) : $block_content;
+}
+add_filter( 'render_block_core/shortcode', 'apex_render_form_shortcode' );
+
+/**
  * Uses the red A as the site icon (favicon) until one is chosen in Settings → General → Site Icon.
  *
  * @param string $url The site icon URL, empty when none is set.
@@ -49,11 +61,30 @@ function apex_enqueue_video_modal() {
 add_action( 'wp_enqueue_scripts', 'apex_enqueue_video_modal' );
 
 /**
+ * "Start a project" goes to the contact section on the page being viewed, if it has one
+ * (assets/js/contact-links.js).
+ */
+function apex_enqueue_contact_links() {
+	wp_enqueue_script(
+		'apex-contact-links',
+		get_theme_file_uri( 'assets/js/contact-links.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'apex_enqueue_contact_links' );
+
+/**
  * Scripts for single patterns, only loaded on pages that use the pattern:
  * - Apex stats bar: the numbers count up when they scroll into view (assets/js/count-up.js)
  * - Apex full-service production: the photo frame that stays in view beside the services (assets/js/fullservice.js)
  * - Apex strategy statement: the statement's words light up as it scrolls up the screen (assets/js/strategy.js)
  * - Apex our work: the project tiles wipe up into place as they scroll into view, and their photos move with a parallax (assets/js/work.js)
+ * - Apex portfolio grid: the same tiles, and the filter buttons (assets/js/projects.js)
  *
  * @param string $block_content The block's HTML.
  * @param array  $block         The block, including its attributes.
@@ -65,15 +96,19 @@ function apex_enqueue_pattern_scripts( $block_content, $block ) {
 	}
 
 	$scripts = array(
-		'apex-stats'       => 'count-up',
-		'apex-fullservice' => 'fullservice',
-		'apex-strategy'    => 'strategy',
-		'apex-work'        => 'work',
+		'apex-stats'       => array( 'count-up' ),
+		'apex-fullservice' => array( 'fullservice' ),
+		'apex-strategy'    => array( 'strategy' ),
+		'apex-work'        => array( 'work' ),
+		'apex-projects'    => array( 'projects', 'work' ),
 	);
 	$classes = preg_split( '/\s+/', $block['attrs']['className'] );
 
-	foreach ( $scripts as $class => $script ) {
-		if ( in_array( $class, $classes, true ) ) {
+	foreach ( $scripts as $class => $names ) {
+		if ( ! in_array( $class, $classes, true ) ) {
+			continue;
+		}
+		foreach ( $names as $script ) {
 			wp_enqueue_script(
 				'apex-' . $script,
 				get_theme_file_uri( 'assets/js/' . $script . '.js' ),

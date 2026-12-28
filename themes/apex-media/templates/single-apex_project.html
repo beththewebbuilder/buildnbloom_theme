@@ -1,0 +1,37 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"apex-project","style":{"color":{"background":"#0a0a0a"},"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"textColor":"on-header","layout":{"type":"constrained"}} -->
+<main class="wp-block-group apex-project has-on-header-color has-text-color has-background" style="background-color:#0a0a0a;padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"align":"full","className":"apex-heading","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull apex-heading">
+<!-- wp:group {"align":"wide","className":"apex-heading__row","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide apex-heading__row">
+<!-- wp:post-title {"level":1} /-->
+
+<!-- wp:group {"className":"apex-heading__intro","layout":{"type":"default"}} -->
+<div class="wp-block-group apex-heading__intro">
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"apex_project_line"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"apex_project_result"}}}},"className":"apex-project__result"} -->
+<p class="apex-project__result"></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-terms {"term":"apex_project_type","separator":" / ","className":"apex-project__types"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-featured-image {"align":"wide","className":"apex-project__photo"} /-->
+
+<!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"contact","tagName":"section"} /-->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

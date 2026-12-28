@@ -6,7 +6,7 @@ Author URI: https://bethanyfowler.me/
 Description: Apex Media's brand on the Build'n'Bloom Base theme: black and white with a red accent, Barlow Condensed headings, outlined buttons and a full-screen menu.
 Requires at least: 6.6
 Requires PHP: 7.4
-Version: 2.1.0
+Version: 2.2.2
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: apex-media
@@ -172,11 +172,11 @@ Text Domain: apex-media
 }
 
 /*
- * Red labels above headings: the hero, What we do, Full-service production, Our work and Testimonials. Small, widely spaced
+ * Red labels above headings: the hero, What we do, Full-service production, Our work, Testimonials, Contact and page headings. Small, widely spaced
  * red capitals with a short red line before them. The patterns set the label's letter spacing inline
  * and use WordPress's small font size class, so !important is needed for the size and spacing.
  */
-:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-fullservice__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow) {
+:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-fullservice__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow, .apex-contact__eyebrow, .apex-page-head__eyebrow) {
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -184,7 +184,7 @@ Text Domain: apex-media
 	letter-spacing: 0.2em !important;
 }
 
-:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-fullservice__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow)::before {
+:is(.apex-hero__eyebrow, .apex-services__eyebrow, .apex-fullservice__eyebrow, .apex-work__eyebrow, .apex-testimonials__eyebrow, .apex-contact__eyebrow, .apex-page-head__eyebrow)::before {
 	content: "";
 	flex-shrink: 0;
 	width: 1.875rem;
@@ -1026,6 +1026,354 @@ Text Domain: apex-media
 }
 
 /*
+ * Apex page heading (patterns/page-heading.php): label and heading styled as in the homepage sections
+ */
+.apex-page-head .apex-page-head__eyebrow {
+	margin: 0;
+}
+
+.apex-page-head h1 {
+	margin: 0.875rem 0 0; /* below the red label */
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+/*
+ * The top of each project (templates/single-apex_project.html): a very large heading with the
+ * description, result and types to its right
+ */
+.apex-heading {
+	padding-block: clamp(4rem, 8vw, 7.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.apex-heading .apex-heading__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.375rem 3.75rem;
+}
+
+.apex-heading h1 {
+	flex: 1 1 min(35rem, 100%);
+	margin: 0;
+	font-size: clamp(3.25rem, 9vw, 7.5rem);
+	font-weight: 900;
+	font-style: italic;
+	line-height: 0.88;
+	letter-spacing: -0.005em;
+	text-transform: uppercase;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+.apex-heading .apex-heading__intro {
+	flex: 0 1 26rem;
+	margin: 0;
+	color: #f0eeec;
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+
+.apex-heading__intro > * {
+	margin-block: 0.75rem 0;
+}
+
+.apex-heading__intro > :first-child {
+	margin-top: 0;
+}
+
+/*
+ * Apex portfolio grid (patterns/projects.php): every project, with filter buttons above. The tiles look
+ * and move like Our work's (assets/js/work.js), but are built from WordPress's own blocks in a Query Loop.
+ * assets/js/projects.js turns the list of project types into buttons and hides tiles that don't match.
+ */
+.apex-projects .apex-projects__filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-block: 0 1.75rem;
+	padding: 0;
+	list-style: none;
+}
+
+.apex-projects__filter :is(a, button) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 3rem;
+	padding: 0 1.25rem;
+	border: 1px solid #8b8987;
+	background: transparent;
+	color: #f0eeec;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.apex-projects__filter button:is(:hover, [aria-pressed="true"]) {
+	border-color: #f0eeec;
+	background: #f0eeec;
+	color: #0a0a0a;
+}
+
+.apex-projects__filter button:focus-visible {
+	outline: 3px solid #ff4545;
+	outline-offset: 3px;
+}
+
+.apex-projects .apex-projects__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.625rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.apex-projects__grid > .wp-block-post {
+	position: relative;
+	height: 17rem;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 10px;
+	background: #161616; /* until the photo loads, or without one */
+	color: #fff;
+}
+
+.apex-projects__grid > .wp-block-post[hidden] {
+	display: none;
+}
+
+/*
+ * The mosaic, for any number of projects: rows of 7 + 5, 4 + 4 + 4, then 5 + 7 twelfths, repeated.
+ * A last row that isn't full is stretched to fill the width. "of :not(…)" counts only the tiles
+ * showing, so the layout stays right when filtered (and in the editor, which adds hidden copies).
+ */
+@media (min-width: 861px) {
+	.apex-projects .apex-projects__grid {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+
+	.apex-projects__grid > .wp-block-post {
+		grid-column: span 4;
+		height: 23.75rem;
+	}
+
+	.apex-projects__grid > :is(:nth-child(7n+1 of :not([hidden], [style*="display: none"])), :nth-child(7n of :not([hidden], [style*="display: none"]))) {
+		grid-column: span 7;
+		height: 29rem;
+	}
+
+	.apex-projects__grid > :is(:nth-child(7n+2 of :not([hidden], [style*="display: none"])), :nth-child(7n+6 of :not([hidden], [style*="display: none"]))) {
+		grid-column: span 5;
+		height: 29rem;
+	}
+
+	/* One left over */
+	.apex-projects__grid > :is(:nth-child(7n+1 of :not([hidden], [style*="display: none"])), :nth-child(7n+3 of :not([hidden], [style*="display: none"])), :nth-child(7n+6 of :not([hidden], [style*="display: none"]))):nth-last-child(1 of :not([hidden], [style*="display: none"])) {
+		grid-column: span 12;
+		height: 29rem;
+	}
+
+	/* Two left over in a row of three */
+	.apex-projects__grid > :nth-child(7n+3 of :not([hidden], [style*="display: none"])):nth-last-child(2 of :not([hidden], [style*="display: none"])),
+	.apex-projects__grid > :nth-child(7n+4 of :not([hidden], [style*="display: none"])):nth-last-child(1 of :not([hidden], [style*="display: none"])) {
+		grid-column: span 6;
+		height: 29rem;
+	}
+}
+
+.apex-projects__grid .apex-projects__photo {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+}
+
+.apex-projects__grid .apex-projects__photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.35s ease;
+}
+
+/* Parallax, as in Our work: taller photos that assets/js/work.js moves within the tile */
+.apex-projects__grid.has-parallax .apex-projects__photo img {
+	position: absolute;
+	top: -9%;
+	left: 0;
+	height: 118%;
+	translate: 0 var(--apex-parallax, 0%);
+}
+
+/* Darkens the bottom of the photo, where the text sits */
+.apex-projects__grid > .wp-block-post::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0.5) 34%, rgba(0, 0, 0, 0) 70%);
+	pointer-events: none;
+}
+
+/* Name and description on the left, result on the right when there's room */
+.apex-projects__grid .apex-projects__text {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: start;
+	padding: 0 1.375rem 1.25rem;
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.apex-projects__text .apex-projects__title {
+	margin: 0;
+	font-size: 1.875rem;
+	font-weight: 700;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.apex-projects__text .apex-projects__title a {
+	color: #fff;
+	text-decoration: none;
+}
+
+.apex-projects__text .apex-projects__line {
+	margin: 0.25rem 0 0;
+	color: #f0eeec;
+	font-size: 1rem;
+	line-height: 1.35;
+}
+
+:is(.apex-projects__result, .apex-project__result) {
+	width: fit-content;
+	padding: 0.25rem 0.6875rem;
+	border-radius: 4px;
+	background: #e81c1c;
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.apex-projects__text .apex-projects__result {
+	margin: 0.625rem 0 0;
+}
+
+/* Projects without a description or result */
+:is(.apex-projects__line, .apex-projects__result, .apex-project__result):empty {
+	display: none;
+}
+
+@container (min-width: 26rem) {
+	.apex-projects__grid .apex-projects__text:has(.apex-projects__result:not(:empty)) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 1rem;
+		align-items: end;
+	}
+
+	.apex-projects__text .apex-projects__result {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		margin: 0;
+	}
+}
+
+.apex-projects__grid > .wp-block-post {
+	container-type: inline-size;
+}
+
+/* The whole tile is clickable */
+.apex-projects__title a::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 40rem;
+}
+
+.apex-projects__title a:focus-visible {
+	outline: none;
+}
+
+.apex-projects__grid > .wp-block-post:has(a:focus-visible)::before {
+	z-index: 3;
+	border: 3px solid #ff4545;
+	border-radius: inherit;
+}
+
+.apex-projects__grid > .wp-block-post:is(:hover, :focus-within) .apex-projects__photo img {
+	transform: scale(1.04);
+}
+
+.apex-projects__grid > .wp-block-post:is(:hover, :focus-within) .apex-projects__text {
+	transform: translateY(-6px);
+}
+
+/* Hidden below the screen until assets/js/work.js wipes it up into place */
+.apex-projects__grid > .wp-block-post.is-waiting {
+	clip-path: inset(100% 0 0 0 round 10px);
+	transform: translateY(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.apex-projects__grid :is(.apex-projects__photo img, .apex-projects__text) {
+		transition: none;
+	}
+
+	.apex-projects__grid > .wp-block-post:is(:hover, :focus-within) :is(.apex-projects__photo img, .apex-projects__text) {
+		transform: none;
+	}
+}
+
+/*
+ * A project's own page (templates/single-apex_project.html)
+ */
+.apex-project .apex-project__types {
+	color: #b5b5b5;
+	font-size: 0.9375rem;
+}
+
+.apex-project .apex-project__photo img {
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 16px;
+}
+
+.apex-project > .entry-content {
+	margin-top: var(--wp--preset--spacing--60);
+}
+
+/* Theme links are black, which would vanish here */
+.apex-project a:where(:not(.wp-element-button)) {
+	color: inherit;
+}
+
+/* So are outlined buttons, and other buttons on hover */
+.apex-project .wp-block-button__link {
+	border-color: rgba(240, 238, 236, 0.35);
+}
+
+.apex-project .is-style-outline .wp-block-button__link {
+	color: inherit;
+}
+
+.apex-project .is-style-outline .wp-block-button__link:hover {
+	background-color: #f0eeec;
+	color: #0a0a0a;
+}
+
+/*
  * Apex testimonials (patterns/testimonials.php)
  */
 
@@ -1157,6 +1505,14 @@ Text Domain: apex-media
 	font-size: clamp(2.375rem, 5.4vw, 4rem);
 	line-height: 1.02;
 	text-transform: uppercase;
+}
+
+.apex-contact .apex-contact__eyebrow {
+	margin: 0;
+}
+
+.apex-contact .apex-contact__eyebrow + h2 {
+	margin-top: 0.875rem;
 }
 
 /* Coloured words in the heading are a <mark>, as in the hero */
