@@ -25,7 +25,7 @@ ob_start();
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"apex-services__lede"} -->
-<p class="apex-services__lede">Pick the kind of work you need, or <a href="{{home}}/contact/">tell us the goal</a> and we'll suggest the right approach.</p>
+<p class="apex-services__lede">Pick the kind of work you need, or <a href="{{home}}/#contact">tell us the goal</a> and we'll suggest the right approach.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

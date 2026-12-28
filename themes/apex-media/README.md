@@ -31,6 +31,12 @@ Replaces the old classic `apex_media` theme (v1.6.6).
 | `patterns/page-heading.php` | **Apex page heading**: red label and heading, styled like the homepage sections, for the top of inside pages |
 | `patterns/projects.php`, `assets/js/projects.js` | **Apex portfolio grid**: every project as a mosaic of photo tiles, with buttons to filter them by type |
 | `patterns/page-portfolio.php` | **Apex Portfolio page**: the page heading and portfolio grid together |
+| `patterns/service-rows.php` | **Apex service rows**: a large photo beside each service, on alternate sides |
+| `patterns/formats.php`, `assets/js/formats.js` | **Apex one shoot, every format**: a project as a film, reel and still, with buttons to switch between projects |
+| `patterns/page-services.php` | **Apex Services page**: the page heading and both sections above |
+| `patterns/story.php` | **Apex story**: a very wide photo, then a heading with a paragraph beside it |
+| `patterns/team.php` | **Apex team**: photos of the team with their names, roles and bios |
+| `patterns/page-about.php` | **Apex About page**: the page heading and the two sections above |
 | `parts/contact.html` | The contact pattern as a template part, at the end of project pages and pages using the template below |
 | `templates/page-contact-form.html` | Template for full-width pages that end with the contact section and its form |
 | `assets/js/contact-links.js` | Makes "Start a project" links go to the contact section on the page being viewed, if it has one, instead of the homepage's |
@@ -103,7 +109,7 @@ The logos are linked from the current site's media library (`apex-media.uk/wp-co
 
 ## Apex what we do pattern
 
-"What we do" heading with an intro underneath, then four service cards in an Item Grid (4 across on desktop, 2 on tablets, 1 on phones). Each card is a Grid Card with a title, a line of text and a link; the whole card is clickable. The red numbers (01, 02…) and "Find out more →" are added by `style.css`, so they stay in order when cards are added, removed or moved. "Find out more" only shows on cards with a link. The cards and the intro's "tell us the goal" link point to `/services/` and `/contact/` on this site.
+"What we do" heading with an intro underneath, then four service cards in an Item Grid (4 across on desktop, 2 on tablets, 1 on phones). Each card is a Grid Card with a title, a line of text and a link; the whole card is clickable. The red numbers (01, 02…) and "Find out more →" are added by `style.css`, so they stay in order when cards are added, removed or moved. "Find out more" only shows on cards with a link. The cards and the intro's "tell us the goal" link go to `/services/` and the contact section on this site.
 
 ## Apex full-service production pattern
 
@@ -126,6 +132,20 @@ As the statement scrolls up the screen its words light up one after another, fro
 As the tiles scroll into view, each one wipes up into place, uncovered from the bottom while rising a little, the tiles in a row one just after another. Tiles already on screen when the page loads, or skipped past, just show. The photos also have a parallax: each is 18% taller than its tile and moves up a little more slowly than the page as it scrolls, so it seems to sit behind the tile. Both are `assets/js/work.js`. Without JavaScript, or for visitors with reduced motion turned on, the tiles just show with still photos, as in the editor. Placed straight after What we do or Full-service production, the space between them is removed so they read as one section.
 
 The photos are the 1024px versions from the current site's media library, like the logos in the trusted by pattern. Each tile links to its case study on this site.
+
+## Services page
+
+**To make it:** add a page with the address `services` (the homepage links to it), choose the **Apex Services page** pattern and the **Page with contact form (full width)** template.
+
+**Service rows:** duplicate, remove or reorder rows and the photos keep alternating sides. The photos wipe in and move as in Our work. To change which part of a photo shows, set its focal point in the Image settings. Each row has an anchor to link straight to it: `/services/#video-production`, `#photography`, `#social-media` and `#strategy`.
+
+**One shoot, every format:** each project is a group with its name and three photos, all shown one under another in the editor. On the site the names become buttons and one project shows at a time. To add one, duplicate a group and change its name and photos. The same photo can be used for all three: set a different focal point for each crop.
+
+## About page
+
+**To make it:** add a page with the address `about` (the footer links to it), choose the **Apex About page** pattern and the **Page with contact form (full width)** template.
+
+**Team:** to add someone, duplicate a person and change the photo, name, role and bio. Three fit in a row on desktop and more wrap onto the next. Photos are cropped nearly square: set the focal point in the Image settings if a head is cut off.
 
 ## Projects and the Portfolio page
 

@@ -6,7 +6,7 @@ Author URI: https://bethanyfowler.me/
 Description: Apex Media's brand on the Build'n'Bloom Base theme: black and white with a red accent, Barlow Condensed headings, outlined buttons and a full-screen menu.
 Requires at least: 6.6
 Requires PHP: 7.4
-Version: 2.3.1
+Version: 2.5.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: apex-media
@@ -1039,6 +1039,301 @@ Text Domain: apex-media
 	text-transform: uppercase;
 }
 
+/* Optional intro under the heading (Services page), light like the homepage's */
+.apex-page-head .apex-page-head__lede {
+	max-width: 40rem;
+	margin: 0.875rem 0 0;
+	color: #e2e2e2;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+/*
+ * Apex service rows (patterns/service-rows.php): a photo beside each service, on alternate sides.
+ * assets/js/work.js wipes the photos in and moves them with a parallax, as in Our work.
+ */
+.apex-service-rows .apex-service-rows__list {
+	display: grid;
+	gap: clamp(3.5rem, 7vw, 6.25rem);
+}
+
+.apex-service-rows__list > .apex-service-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.75rem clamp(2rem, 6vw, 6rem);
+	margin: 0;
+}
+
+.apex-service-rows__list > .apex-service-row:nth-child(even) {
+	flex-direction: row-reverse;
+}
+
+.apex-service-row > .wp-block-image {
+	position: relative;
+	flex: 1.35 1 min(28rem, 100%);
+	margin: 0;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	border-radius: 10px;
+	background: #161616;
+}
+
+.apex-service-row > .wp-block-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 18% taller than its frame, so it has room to move */
+.apex-service-rows__list.has-parallax .wp-block-image img {
+	position: absolute;
+	top: -9%;
+	left: 0;
+	height: 118%;
+	translate: 0 var(--apex-parallax, 0%);
+}
+
+.apex-service-row > .wp-block-image.is-waiting {
+	clip-path: inset(100% 0 0 0 round 10px);
+	transform: translateY(40px);
+}
+
+.apex-service-row > .apex-service-row__text {
+	flex: 1 1 min(20rem, 100%);
+	margin: 0;
+}
+
+.apex-service-row h2 {
+	margin: 0;
+	font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+	line-height: 1.05;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+.apex-service-row__text p {
+	max-width: 30rem;
+	margin: 1rem 0 0;
+	color: #e2e2e2;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+/*
+ * Apex one shoot, every format (patterns/formats.php): one project as a film, reel and still.
+ * assets/js/formats.js turns the projects' names into buttons and shows one project at a time
+ * (.is-enhanced); without it they're one under another.
+ */
+.apex-formats {
+	border-top: 1px solid #232323;
+}
+
+.apex-formats .apex-formats__head {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+	align-items: end;
+	gap: 1.125rem 3.75rem;
+	margin-bottom: 2.25rem;
+}
+
+.apex-formats__head > * {
+	margin: 0;
+}
+
+.apex-formats h2 {
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+.apex-formats__head p {
+	color: #e2e2e2;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+.apex-formats__set {
+	margin: 0;
+}
+
+.apex-formats__set + .apex-formats__set {
+	margin-top: 3rem;
+}
+
+.apex-formats__set h3 {
+	margin: 0 0 1rem;
+	font-size: 1.625rem;
+	text-transform: uppercase;
+}
+
+/* Column widths in proportion to 16:9, 9:16 and 4:5, so the film and reel are a similar height */
+.apex-formats__set .apex-formats__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 178fr) minmax(0, 56.25fr) minmax(0, 80fr);
+	align-items: start;
+	gap: 1rem;
+}
+
+.apex-formats__grid .wp-block-image {
+	margin: 0;
+}
+
+.apex-formats__grid .wp-block-image img {
+	display: block;
+	width: 100%;
+	border-radius: 10px;
+	background: #161616;
+}
+
+.apex-formats__grid .wp-element-caption {
+	margin: 0;
+	padding-top: 0.875rem;
+	color: inherit;
+	font-size: 1rem;
+	line-height: 1.5;
+	text-align: left;
+}
+
+.apex-formats__grid .wp-element-caption strong {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.625rem;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.apex-formats__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+@media (min-width: 861px) {
+	.apex-formats__buttons {
+		grid-column: -2;
+	}
+}
+
+.apex-formats.is-enhanced .apex-formats__set {
+	margin: 0;
+}
+
+.apex-formats.is-enhanced .apex-formats__set[hidden],
+.apex-formats.is-enhanced .apex-formats__set h3 {
+	display: none; /* the pressed button names the project */
+}
+
+@media (max-width: 860px) {
+	.apex-formats__set .apex-formats__grid {
+		grid-template-columns: minmax(0, 56.25fr) minmax(0, 80fr);
+	}
+
+	.apex-formats__grid > :first-child {
+		grid-column: 1 / -1;
+	}
+}
+
+/*
+ * Apex story (patterns/story.php): a very wide photo with viewfinder corners (with the project pages'
+ * films, below), then a heading and paragraph side by side. assets/js/work.js moves the photo.
+ */
+.apex-story > .apex-story__photo {
+	position: relative;
+	height: clamp(17.5rem, 44vw, 38.75rem);
+	margin-block: 0;
+	overflow: hidden;
+	border-radius: 16px;
+	background: #161616;
+}
+
+.apex-story > .apex-story__photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 18% taller than its frame, so it has room to move */
+.apex-story.has-parallax > .apex-story__photo img {
+	position: absolute;
+	top: -9%;
+	left: 0;
+	height: 118%;
+	translate: 0 var(--apex-parallax, 0%);
+}
+
+.apex-story > .apex-story__photo.is-waiting {
+	clip-path: inset(100% 0 0 0 round 10px);
+	transform: translateY(40px);
+}
+
+.apex-story__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+	gap: 1.125rem 3.75rem;
+}
+
+.apex-story > .apex-story__row {
+	margin-block: var(--wp--preset--spacing--50) 0;
+}
+
+.apex-story__row h2 {
+	margin: 0;
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	line-height: 1.05;
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+.apex-story__row p {
+	margin: 0;
+	color: #e2e2e2;
+	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+/* Apex team (patterns/team.php) */
+.apex-team .apex-team__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+	gap: 2.5rem clamp(0.875rem, 2.5vw, 2rem);
+}
+
+.apex-team__grid > .apex-team__person,
+.apex-team__person .wp-block-image {
+	margin: 0;
+}
+
+.apex-team__person img {
+	display: block;
+	width: 100%;
+	border-radius: 10px;
+	background: #161616;
+}
+
+.apex-team__person h3 {
+	margin: 1rem 0 0.125rem;
+	font-size: 1.875rem;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.apex-team__person p {
+	margin: 0.75rem 0 0;
+	color: #e2e2e2;
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+.apex-team__person .apex-team__role {
+	margin: 0;
+	color: inherit;
+	font-weight: 600;
+}
+
 /*
  * Apex portfolio grid (patterns/projects.php): every project, with filter buttons above. The tiles look
  * and move like Our work's (assets/js/work.js), but are built from WordPress's own blocks in a Query Loop.
@@ -1053,7 +1348,7 @@ Text Domain: apex-media
 	list-style: none;
 }
 
-.apex-projects__filter :is(a, button) {
+:is(.apex-projects__filter a, .apex-projects__filter button, .apex-formats__buttons button) {
 	display: inline-flex;
 	align-items: center;
 	min-height: 3rem;
@@ -1070,13 +1365,13 @@ Text Domain: apex-media
 	cursor: pointer;
 }
 
-.apex-projects__filter button:is(:hover, [aria-pressed="true"]) {
+:is(.apex-projects__filter, .apex-formats__buttons) button:is(:hover, [aria-pressed="true"]) {
 	border-color: #f0eeec;
 	background: #f0eeec;
 	color: #0a0a0a;
 }
 
-.apex-projects__filter button:focus-visible {
+:is(.apex-projects__filter, .apex-formats__buttons) button:focus-visible {
 	outline: 3px solid #ff4545;
 	outline-offset: 3px;
 }
@@ -1412,7 +1707,7 @@ Text Domain: apex-media
 }
 
 /* White viewfinder corners, as on the Full-service frame */
-:is(.apex-project-header__frame, .apex-film__cover, .apex-behind .wp-block-image)::after {
+:is(.apex-project-header__frame, .apex-film__cover, .apex-behind .wp-block-image, .apex-story__photo)::after {
 	content: "";
 	position: absolute;
 	inset: 1.25rem;
