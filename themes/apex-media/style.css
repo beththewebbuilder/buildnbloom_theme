@@ -6,7 +6,7 @@ Author URI: https://bethanyfowler.me/
 Description: Apex Media's brand on the Build'n'Bloom Base theme: black and white with a red accent, Barlow Condensed headings, outlined buttons and a full-screen menu.
 Requires at least: 7.0
 Requires PHP: 7.4
-Version: 2.6.1
+Version: 2.7.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: apex-media
@@ -2132,6 +2132,76 @@ Text Domain: apex-media
 	margin: 0;
 	font-size: 1.25rem;
 	line-height: 1.5;
+}
+
+/* Brief, solution and results: a row for each, heading on the left and text on the right */
+.apex-case .apex-case__row {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 1.25rem clamp(2rem, 5vw, 5rem);
+	margin: 0;
+	padding-block: clamp(2rem, 4vw, 3.5rem);
+	border-top: 1px solid #333;
+}
+
+.apex-case .apex-case__row:last-child {
+	padding-bottom: 0;
+}
+
+.apex-case__row > *,
+.apex-case__figures > * {
+	margin: 0;
+}
+
+.apex-case__text > p {
+	margin: 0;
+	font-size: 1.125rem;
+	line-height: 1.65;
+	text-wrap: pretty;
+}
+
+.apex-case__text > p + p {
+	margin-top: 1.25rem;
+}
+
+/* Side by side, wrapping when there isn't room (e.g. for a very long number) */
+.apex-case .apex-case__figures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.75rem clamp(1.25rem, 5vw, 4rem);
+	margin: 0 0 2rem;
+}
+
+.apex-case .apex-stats__number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(3.75rem, 7vw, 6rem);
+	font-weight: 900;
+	font-style: italic;
+	font-variant-numeric: tabular-nums;
+	line-height: 0.9;
+}
+
+.apex-case .apex-stats__number sup {
+	color: #ff4545;
+	font-size: 0.5em;
+	line-height: 0;
+	vertical-align: 0.55em;
+}
+
+.apex-case .apex-case__label {
+	margin: 0.5rem 0 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.375rem;
+	font-weight: 600;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+@media (max-width: 781px) {
+	.apex-case .apex-case__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 /* Quote: the big line is the strategy statement's (.apex-strategy above, with its script) */

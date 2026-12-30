@@ -86,7 +86,7 @@ add_action( 'wp_enqueue_scripts', 'apex_enqueue_contact_links' );
  * - Apex strategy statement: the statement's words light up as it scrolls up the screen (assets/js/strategy.js)
  * - Apex our work: the project tiles wipe up into place as they scroll into view, and their photos move with a parallax (assets/js/work.js)
  * - Apex portfolio grid: the same tiles, and the filter buttons (assets/js/projects.js)
- * - Project result: the number counts up, as in the stats bar
+ * - Project result, and Project brief, solution and results: the numbers count up, as in the stats bar
  * - Apex service rows and Apex story: the photos wipe in and move as in Our work
  * - Apex one shoot, every format: the buttons that switch between projects (assets/js/formats.js)
  *
@@ -106,6 +106,7 @@ function apex_enqueue_pattern_scripts( $block_content, $block ) {
 		'apex-work'         => array( 'work' ),
 		'apex-projects'     => array( 'projects', 'work' ),
 		'apex-result'       => array( 'count-up' ),
+		'apex-case'         => array( 'count-up' ),
 		'apex-service-rows' => array( 'work' ),
 		'apex-formats'      => array( 'formats' ),
 		'apex-story'        => array( 'work' ),

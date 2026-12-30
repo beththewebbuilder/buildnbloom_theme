@@ -4,7 +4,7 @@ Tags:              block
 Requires at least: 6.1
 Requires PHP:      7.4
 Tested up to:      7.1.3
-Stable tag:        0.2.0
+Stable tag:        0.2.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,9 @@ Blocks only ship layout CSS: each site styles them with block settings, its them
 1. Activate the plugin through the 'Plugins' screen in WordPress.
 
 == Changelog ==
+
+= 0.2.1 =
+* Fixes a fatal error on activation when another plugin has a function called custom_block_category
 
 = 0.2.0 =
 * Hero: extra blocks (e.g. a label or buttons) can be added inside the text

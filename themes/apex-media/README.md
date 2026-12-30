@@ -167,6 +167,7 @@ Projects come from the **Apex Projects** plugin (`plugins/apex-projects`), kept 
 | Project films | One or more films side by side, using the Film block. Without a cover photo a film uses the main photo |
 | Project photo mosaic | Any number of photos, big and small |
 | Project photo strip | Five or more landscape photos that slide sideways as the page scrolls (swipe on phones) |
+| Project brief, solution and results | A row for each, with a large heading beside the text, and up to three numbers that count up in the results |
 | Project result | One very big number that counts up |
 | Project quote | A client's quote, with its best line very large |
 | Project behind the scenes | One photo beside a heading and sentence |

@@ -4,7 +4,7 @@
  * Description:       Custom designed gutenberg blocks for Build'n'Bloom clients.
  * Requires at least: 6.1
  * Requires PHP:      7.4
- * Version:           0.2.0
+ * Version:           0.2.1
  * Author:            Bethany Luffman
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@
  */
 
  // Register the new group/category of gutenburg blocks,     
-function custom_block_category( $categories ) {
+function buildnbloom_block_category( $categories ) {
     $custom_block = array(
         'slug'  => 'buildnbloom',
         'title' => __( 'Build N Bloom', 'build-n-bloom-blocks' ),
@@ -29,7 +29,7 @@ function custom_block_category( $categories ) {
   
     return $categories_sorted;
 }
-add_filter( 'block_categories_all', 'custom_block_category', 10, 2);
+add_filter( 'block_categories_all', 'buildnbloom_block_category', 10, 2);
 
 // Keep every block in this plugin (including new ones) in the Build N Bloom category,
 // whatever category its block.json says. The server-side filter covers PHP registration;
